@@ -147,6 +147,9 @@ const TYPES = {
   twinblade: { name: 'Twinblade', body: '#1e2a22', accent: '#c8ff6a', reaction: 16, aggr: 0.65, beat: 0.2, range: 29, speed: 1.05, hp: 1, h: 18, rearm: 260, turn: 8, twin: true, parry: 0.2, tell: 19, reel: 18, hop: 0.4, feint: 0.3 },
   gardener: { name: 'THE GARDENER', body: '#16221a', accent: '#e8ff8a', reaction: 12, aggr: 0.65, beat: 0.3, range: 30, speed: 1.1, hp: 2, h: 21, rearm: 110, turn: 6,
              boss: true, blink: true, twin: true, parry: 0.35, slash: 0.4, slashTell: 10, tell: 17, reel: 15, hop: 0.5, feint: 0.45, line: 'EVERY CLIMBER WHO FELL FROM THIS TOWER, I PLANTED. YOU WILL GROW BEAUTIFULLY.' },
+  bulwark: { name: 'Bulwark', body: '#2a2440', accent: '#c9a8ff', reaction: 20, aggr: 0.5, beat: 0.05, range: 30, speed: 0.85, hp: 1, h: 19, rearm: 260, turn: 11, shield: true, tell: 22, reel: 24, hop: 0.1 },
+  astronomer: { name: 'THE ASTRONOMER', body: '#1a1430', accent: '#d0b0ff', reaction: 12, aggr: 0.6, beat: 0.3, range: 30, speed: 1.05, hp: 3, h: 21, rearm: 120, turn: 6,
+             boss: true, blink: true, starcall: true, parry: 0.4, tell: 17, reel: 14, hop: 0.6, feint: 0.5, line: 'I CHARTED YOUR FALL A HUNDRED YEARS AGO, LITTLE WREN. THE STARS ARE NEVER WRONG. STAND STILL.' },
   warden:  { name: 'THE WARDEN', body: '#17121d', accent: '#ffd54a', reaction: 11, aggr: 0.7,  beat: 0.35, range: 28, speed: 1.05, hp: 3, h: 21, rearm: 150, turn: 6,
              boss: true, parry: 0.45, slash: 0.3, heavy: 0.3, tell: 16, reel: 13, hop: 0.6, feint: 0.6, line: 'I SWORE YOUR OATH ONCE, WREN. THE BELL STAYS SILENT. GO HOME.' },
 };
@@ -280,32 +283,67 @@ const ZONES = [
     hint: 'SHE STEPS THROUGH SHADOW WITH TWO BLADES  ·  KNOCK ONE AWAY, THEN WEAR HER DOWN',
     props: [[40, 'lantern'], [130, 'skull'], [190, 'skull'], [280, 'lantern']],
     geo: z => { rect(z, GROUND, 320, 40); rect(z + 120, GROUND - 6, 80, 6); platforms.push({ x: z + 40, y: 122, w: 36 }, { x: z + 244, y: 122, w: 36 }); torches.push(z + 20, z + 300); } },
-  { act: 5, title: 'ACT VI — THE SPIRE', name: 'The Dais', enemies: ['duelist', 'thrower', 'duelist'], max: 2, weather: 'ash',
+  { act: 5, title: 'ACT VI — THE OBSERVATORY', name: 'The Star Stair', enemies: ['bulwark', 'bulwark'], max: 1, weather: 'stars',
+    story: "Above the gardens the tower opens to the sky. The king's astronomers charted every star here, and posted shield-bearers on the stair so nothing would disturb the count.",
+    hint: 'HIS SHIELD TURNS THRUSTS AND THROWN BLADES  ·  CUT (U), HEAVY LUNGE (L), OR STRIKE AS HE DRAWS BACK',
+    props: [[36, 'pot'], [86, 'lantern'], [234, 'stool'], [290, 'pot']],
+    geo: z => { rect(z, GROUND, 320, 40); rect(z + 60, GROUND - 8, 200, 8); rect(z + 110, GROUND - 16, 100, 8); platforms.push({ x: z + 140, y: 108, w: 40 }); torches.push(z + 30, z + 290); } },
+  { act: 5, name: 'The Chart Room', enemies: ['bulwark', 'thrower', 'duelist'], max: 2, weather: 'stars',
+    story: 'Star charts cover every wall, and every chart ends on the same night. The ink is a hundred years dry.',
+    hint: 'A POT (E) STUNS HIM, SHIELD AND ALL  ·  A PLUNGE FROM ABOVE (DOWN + J) GOES OVER THE RIM',
+    props: [[60, 'bottle'], [108, 'pot'], [160, 'stool'], [212, 'pot'], [270, 'skull']],
+    geo: z => { rect(z, GROUND, 320, 40); rect(z + 96, GROUND - 9, 24, 9); rect(z + 200, GROUND - 9, 24, 9); platforms.push({ x: z + 40, y: 122, w: 44 }, { x: z + 236, y: 122, w: 44 }, { x: z + 130, y: 104, w: 60 }); torches.push(z + 22, z + 298); } },
+  { act: 5, name: 'The Lens Gallery', enemies: ['acolyte', 'bulwark', 'acolyte'], max: 2, weather: 'stars',
+    story: 'Great lenses hang in their frames, still turned to the sky. Whatever looks down through them has not blinked in a century.',
+    hint: 'HOLD THE PLINTH  ·  THEY MUST CLIMB TO REACH YOU, AND A CLIMBING MAN CANNOT GUARD',
+    props: [[40, 'pot'], [70, 'lantern'], [250, 'bottle'], [284, 'pot']],
+    geo: z => { rect(z, GROUND, 90, 40); rect(z + 90, GROUND + 10, 140, 30); rect(z + 230, GROUND, 90, 40); rect(z + 146, GROUND - 2, 28, 12); platforms.push({ x: z + 96, y: 122, w: 36 }, { x: z + 188, y: 122, w: 36 }); torches.push(z + 30, z + 290); } },
+  { act: 5, name: 'The Orrery', enemies: ['twinblade', 'bulwark', 'reaver', 'bulwark'], max: 2, weather: 'stars',
+    story: 'Brass worlds wheel on their arms around a brass sun. The machine has not stopped once since the bell fell silent.',
+    hint: 'A SHIELD ONLY FACES ONE WAY  ·  ROLL THROUGH HIM (SHIFT + DIRECTION) AND STRIKE HIS BACK',
+    props: [[34, 'pot'], [96, 'skull'], [224, 'lantern'], [288, 'pot']],
+    geo: z => { rect(z, GROUND, 320, 40); rect(z + 130, GROUND - 12, 60, 12); platforms.push({ x: z + 66, y: 120, w: 44 }, { x: z + 210, y: 120, w: 44 }, { x: z + 138, y: 100, w: 44 }); torches.push(z + 24, z + 296); } },
+  { act: 5, name: 'The Meridian Bridge', enemies: ['shade', 'bulwark', 'thrower'], max: 2, weather: 'stars',
+    story: 'A bridge of white stone marks the line the king drew through the middle of the world. Below it there is only night.',
+    hint: 'TWO GAPS, TWO BRIDGES  ·  OVER THE TOP OR ALONG THE FLOOR, BUT NEVER STAND IN A KNIFE\'S LINE',
+    props: [[30, 'pot'], [78, 'bottle'], [160, 'skull'], [244, 'lantern'], [292, 'pot']],
+    geo: z => { rect(z, GROUND, 110, 40); rect(z + 134, GROUND, 52, 40); rect(z + 210, GROUND, 110, 40); platforms.push({ x: z + 100, y: 124, w: 44 }, { x: z + 176, y: 124, w: 44 }, { x: z + 138, y: 100, w: 44 }); torches.push(z + 30, z + 290); } },   // every bridge and beam ends over solid floor
+  { act: 5, name: 'The Dome', enemies: ['bulwark', 'shade', 'duelist', 'reaver'], max: 2, weather: 'stars',
+    story: 'The dome stands open. The sky above it is wrong: too many stars, too close, and all of them watching the stair.',
+    hint: 'EVERYTHING AT ONCE  ·  LET YOUR RELICS DO THE WORK THEY WERE CHOSEN FOR',
+    props: [[26, 'pot'], [100, 'lantern'], [160, 'stool'], [220, 'bottle'], [296, 'skull']],
+    geo: z => { rect(z, GROUND, 320, 40); rect(z + 44, GROUND - 6, 232, 6); rect(z + 84, GROUND - 12, 152, 6); rect(z + 118, GROUND - 22, 10, 10); rect(z + 192, GROUND - 22, 10, 10); torches.push(z + 22, z + 298); } },
+  { act: 5, name: 'The Great Lens', enemies: ['astronomer'], max: 1, weather: 'stars',
+    story: 'The Astronomer foretold the night the bell would ring, and has spent a hundred years making sure the stars stay wrong.',
+    hint: 'A RING OF LIGHT SHOWS WHERE A STAR WILL FALL  ·  STEP OUT OF IT  ·  HE STEPS THROUGH SHADOW AND PARRIES',
+    props: [[50, 'lantern'], [128, 'pot'], [192, 'pot'], [270, 'lantern']],
+    geo: z => { rect(z, GROUND, 320, 40); rect(z + 110, GROUND - 5, 100, 5); platforms.push({ x: z + 36, y: 120, w: 40 }, { x: z + 244, y: 120, w: 40 }); torches.push(z + 20, z + 300); } },
+  { act: 6, title: 'ACT VII — THE SPIRE', name: 'The Dais', enemies: ['duelist', 'thrower', 'duelist'], max: 2, weather: 'ash',
     story: 'The old court waits on the dais for a king who will never return.',
     hint: 'IN THE AIR, HOLD DOWN AND PRESS J TO PLUNGE  ·  SHIFT IN THE AIR TO DASH',
     props: [[84, 'pot'], [118, 'lantern'], [160, 'skull'], [236, 'pot']],
     geo: z => { rect(z, GROUND, 320, 40); rect(z + 104, GROUND - 8, 112, 8); rect(z + 132, GROUND - 16, 56, 8); torches.push(z + 50, z + 270); } },
-  { act: 5, name: 'The Throne Gallery', enemies: ['duelist', 'reaver', 'thrower', 'duelist'], max: 2, weather: 'ash',
+  { act: 6, name: 'The Throne Gallery', enemies: ['duelist', 'reaver', 'thrower', 'duelist'], max: 2, weather: 'ash',
     story: 'Empty thrones line the gallery, one for every king who ordered the bell kept silent.',
     hint: 'CLIMB THE BROKEN STAIR TO SPLIT THEM UP  ·  PLUNGE (DOWN + J) ON WHOEVER FOLLOWS',
     props: [[36, 'skull'], [130, 'pot'], [190, 'lantern'], [256, 'pot'], [300, 'skull']],
     geo: z => { rect(z, GROUND, 320, 40); rect(z + 236, GROUND - 8, 40, 8); platforms.push({ x: z + 50, y: 128, w: 40 }, { x: z + 110, y: 116, w: 40 }, { x: z + 170, y: 104, w: 40 }, { x: z + 230, y: 92, w: 44 }); torches.push(z + 24, z + 296); } },
-  { act: 5, name: 'Shadow Stair', enemies: ['shade', 'shade', 'shade'], max: 2, weather: 'ash',
+  { act: 6, name: 'Shadow Stair', enemies: ['shade', 'shade', 'shade'], max: 2, weather: 'ash',
     story: 'This high up, the dead have forgotten their own shapes. Shades step between the shadows.',
     hint: 'SHADES APPEAR BEHIND YOU  ·  NEVER STAND STILL',
     props: [[40, 'skull'], [88, 'bottle'], [176, 'pot'], [262, 'lantern']],
     geo: z => { rect(z, GROUND, 110, 40); rect(z + 60, GROUND - 9, 50, 9); rect(z + 138, GROUND, 182, 40); rect(z + 138, GROUND - 9, 60, 9); platforms.push({ x: z + 204, y: 116, w: 44 }); torches.push(z + 30, z + 290); } },
-  { act: 5, name: 'The Ossuary', enemies: ['shade', 'reaver', 'duelist', 'shade'], max: 2, weather: 'ash',
+  { act: 6, name: 'The Ossuary', enemies: ['shade', 'reaver', 'duelist', 'shade'], max: 2, weather: 'ash',
     story: 'Everyone who failed this climb before you is stacked along these walls. Some of them are still willing to try again.',
     hint: 'EVERYTHING YOU HAVE LEARNED  ·  WATCH THE GLINT, KEEP MOVING, STRIKE WHERE THEY ARE NOT',
     props: [[40, 'skull'], [100, 'skull'], [160, 'pot'], [226, 'lantern'], [282, 'skull']],
     geo: z => { rect(z, GROUND, 128, 40); rect(z + 128, GROUND + 9, 64, 31); rect(z + 192, GROUND, 128, 40); platforms.push({ x: z + 136, y: 126, w: 48 }); torches.push(z + 50, z + 270); } },
-  { act: 5, name: "Warden's Landing", enemies: ['warden'], max: 1, weather: 'ash',
+  { act: 6, name: "Warden's Landing", enemies: ['warden'], max: 1, weather: 'ash',
     story: 'The Warden was the first of your order. He swore the same oath you did, and broke it.',
     hint: 'THE WARDEN PARRIES, SLASHES AND DISARMS  ·  THREE WOUNDS FELL HIM',
     props: [[60, 'lantern'], [128, 'pot'], [196, 'skull'], [262, 'lantern']],
     geo: z => { rect(z, GROUND, 320, 40); rect(z + 74, GROUND - 6, 172, 6); torches.push(z + 40, z + 280); } },
-  { act: 6, title: 'THE BELL', name: 'The Bell', enemies: [], max: 0, weather: 'petals',
+  { act: 7, title: 'THE BELL', name: 'The Bell', enemies: [], max: 0, weather: 'petals',
     story: 'Dawn. The bell hangs before you.',
     hint: 'RING THE BELL',
     geo: z => { rect(z, GROUND, 320, 40); torches.push(z + 180, z + 300); } },
@@ -330,7 +368,7 @@ const ENDING = [
 // Tier 0 common, 1 rare, 2 legendary (bosses give legendaries). Every relic stacks: take it again and it grows.
 let buildsOn = true;
 let relics = {}, relicOrder = [], offer = null, pickSel = 1, pickT = 0, pickAt = 0, lastPickZone = -1;
-let wardLeft = 0, rushT = 0, stormN = 0, spareK = 0, bolts = [], boltFx = [];
+let wardLeft = 0, rushT = 0, stormN = 0, spareK = 0, bolts = [], boltFx = [], starfalls = [];
 const secs = fr => (fr / 60).toFixed(fr % 6 ? 2 : 1) + 's';
 const SPARE_EVERY = [6, 4, 3, 2];
 const RELICS = [
@@ -386,6 +424,50 @@ const RELICS = [
   { id: 'price', tier: 3, name: 'Blood Price', max: 1, desc: () => 'Every relic offered is one rank rarer. You begin every landing with bare hands.' },
 ];
 const RELIC = {}; for (const r of RELICS) RELIC[r.id] = r;
+// ----- synergy -----
+// SCHOOLS: every relic belongs to one of seven schools. Carry three different relics of a school and it AWAKENS (its first
+// perk); carry five and it is MASTERED (its second). FUSIONS: certain pairs of relics ignite into something neither does alone.
+const SCHOOLS = [
+  { id: 'point', name: 'THE POINT', col: '#ffe9c0', ids: ['whetstone', 'wrist', 'edge', 'whirl', 'echo', 'glass'],
+    perks: [['REMISE', 'A thrust that meets steel lets you thrust again at once, as a riposte.'], ['BREAKING POINT', 'That second thrust tears the blade from their hand.']] },
+  { id: 'answer', name: 'THE ANSWER', col: '#7fd4ff', ids: ['steady', 'eye', 'fang', 'guard', 'mirror', 'dagger', 'flow', 'perfect'],
+    perks: [['COUNTER-TIME', 'No foe can parry your riposte.'], ['STEEL ANSWERS STEEL', 'A thrust that lands on your guard opens them to a riposte, as a parry would.']] },
+  { id: 'flight', name: 'THE FLIGHT', col: '#6ff0d0', ids: ['balance', 'hands', 'spare', 'lodestone', 'ricochet', 'hydra'],
+    perks: [['TRUE FLIGHT', 'Your thrown blade (K) leaves your hand at the height they are not guarding.'], ['PIERCE', 'A thrown blade that kills flies on through to whoever stands behind.']] },
+  { id: 'falcon', name: 'THE FALCON', col: '#e8f0ff', ids: ['boots', 'spring', 'feather', 'shadow', 'wing', 'meteor', 'vault'],
+    perks: [['PASSATA', 'After a roll, back-step or air dash, your next thrust is a riposte.'], ['UPDRAFT', 'Every kill readies your roll, back-step, air dash and mid-air jumps at once.']] },
+  { id: 'brawl', name: 'THE BRAWL', col: '#ffa860', ids: ['pommel', 'arm', 'knuckles', 'salts', 'flask', 'ram', 'price'],
+    perks: [['CONCUSSION', 'Every stun and knock-down you cause lasts 40% longer.'], ['CRUSHING', 'A blow on a stunned or floored elite or boss takes an extra wound.']] },
+  { id: 'reaper', name: 'THE REAPER', col: '#ff6a8a', ids: ['rush', 'momentum', 'dread', 'shards', 'mark', 'reaper', 'berserk'],
+    perks: [['FIRST BLOOD', 'Wounding an elite or a boss counts as a kill for every relic you carry.'], ['GRIM HARVEST', 'Every kill counts twice for your relics.']] },
+  { id: 'oath', name: 'THE OATH', col: '#ffd54a', ids: ['ward', 'phoenix', 'bell', 'storm', 'ghost', 'cloak', 'thunder'],
+    perks: [['BLESSING', 'Once each landing, a killing blow is turned aside.'], ['RETRIBUTION', 'When a ward turns a blow aside, lightning falls on whoever struck it.']] },
+];
+const SCHOOL = {}, SCHOOL_OF = {}; for (const sc of SCHOOLS) { SCHOOL[sc.id] = sc; for (const id of sc.ids) SCHOOL_OF[id] = sc; }
+const SCHOOL_AT = [3, 5];
+function schoolN(id) { let n = 0; for (const r of SCHOOL[id].ids) if (relics[r]) n++; return n; }
+function school(id) { if (!buildsOn || practice) return 0; const n = schoolN(id); return n >= SCHOOL_AT[1] ? 2 : n >= SCHOOL_AT[0] ? 1 : 0; }
+const FUSIONS = [
+  { id: 'fleche', name: 'FLÈCHE', a: 'boots', b: 'whetstone', desc: 'A thrust made on the run is a full, deep lunge.' },
+  { id: 'tide', name: 'BLOOD TIDE', a: 'rush', b: 'momentum', desc: 'Bloodrush does not fade until the landing is clear.' },
+  { id: 'boomerang', name: 'BOOMERANG', a: 'lodestone', b: 'ricochet', desc: 'Your blade cuts down whatever stands in its way as it flies back to you.' },
+  { id: 'twinfang', name: 'TWIN FANGS', a: 'spare', b: 'dagger', desc: 'With two blades, your thrust slips past a matched guard: the second finds the gap.' },
+  { id: 'arsenal', name: 'ARSENAL', a: 'ghost', b: 'spare', desc: 'A ghost blade also forms in your empty off hand.' },
+  { id: 'shrapnel', name: 'SHRAPNEL', a: 'shards', b: 'flask', desc: 'Pots and stools you throw burst into bone shards that can kill.' },
+  { id: 'crater', name: 'CRATER', a: 'meteor', b: 'ram', desc: 'Your plunge knocks everyone it shakes flat and tears their blades away.' },
+  { id: 'umbra', name: 'UMBRA', a: 'cloak', b: 'shadow', desc: 'While nothing can touch you, every thrust is a riposte.' },
+  { id: 'tempest', name: 'TEMPEST', a: 'thunder', b: 'storm', desc: 'Every kill with a riposte calls lightning down on the next foe.' },
+  { id: 'razor', name: 'RAZOR WIND', a: 'edge', b: 'echo', desc: 'Your cut (U) looses a crescent of force that no guard can stop.' },
+  { id: 'knell', name: 'KNELL', a: 'perfect', b: 'bell', desc: 'A perfect parry cuts down every foe the bell reaches.' },
+  { id: 'volley', name: 'PHANTOM VOLLEY', a: 'echo', b: 'hydra', desc: 'Your ghost blades fly at every height.' },
+];
+const FUSION = {}; for (const f of FUSIONS) FUSION[f.id] = f;
+const FUSE_COL = '#ff9ae0';
+function fuse(id) { const f = FUSION[id]; return buildsOn && !practice && !!relics[f.a] && !!relics[f.b]; }
+function fusionsOf(id) { return FUSIONS.filter(f => f.a === id || f.b === id); }
+function stunK() { return school('brawl') ? 1.4 : 1; }      // concussion
+let herald = [];      // what a new relic has just set alight: a school awakened, a fusion ignited
+function passata(f) { if (f === player && f.armed && school('falcon')) { f.riposteT = Math.max(f.riposteT, 24); f.cool = 0; f.ripFx = 8; } }
 const TIER_NAME = ['COMMON', 'RARE', 'LEGENDARY', 'PACT'], TIER_COL = ['#e8e2d4', '#5ad0ff', '#ffc84a', '#ff4a5a'];
 let blow = '', momK = 0, reapT = 0, phoenixUsed = 0;     // how the last foe fell; kills this landing; the reaper's moment; rebirths spent
 function strike(e, dir, how) { blow = how; kill(e, dir); blow = ''; }   // a blow from you, remembered so the build knows how it landed
@@ -405,14 +487,19 @@ function rollOffer() {
     let pool = RELICS.filter(r => r.tier === tier && open(r));
     if (!pool.length) pool = RELICS.filter(r => r.tier < 3 && open(r));
     if (!pool.length) pool = RELICS.filter(open);
-    out.push(pool[Math.floor(Math.random() * pool.length)].id);
+    // the table leans your way: relics of a school you have begun, and above all the missing half of a fusion, turn up more often
+    const wt = pool.map(r => { let w = 1 + (SCHOOL_OF[r.id] ? 0.5 * Math.min(4, schoolN(SCHOOL_OF[r.id].id)) : 0); if (!relics[r.id]) for (const f of fusionsOf(r.id)) if (relics[f.a === r.id ? f.b : f.a]) w += 3; return w; });
+    let roll = Math.random() * wt.reduce((a, b) => a + b, 0), k = 0; while (k < pool.length - 1 && (roll -= wt[k]) > 0) k++;
+    out.push(pool[k].id);
   }
   return out;
 }
 function openPick() { offer = rollOffer(); pickSel = 1; pickT = 0; pickAt = 0; sfx.clear(); }
 function takeRelic(id) {
-  const first = !relics[id];
+  const first = !relics[id], sc = SCHOOL_OF[id], lv0 = sc ? school(sc.id) : 0;
   relics[id] = (relics[id] || 0) + 1; if (first) relicOrder.push(id);
+  if (first && sc && school(sc.id) > lv0) { const lv = school(sc.id); herald.push({ title: sc.name + (lv === 2 ? '  ·  MASTERED' : '  ·  AWAKENED'), name: sc.perks[lv - 1][0], sub: sc.perks[lv - 1][1], col: sc.col, t: 300, T: 300 }); if (sc.id === 'oath' && lv === 1) wardLeft++; }
+  if (first) for (const f of fusionsOf(id)) if (fuse(f.id)) herald.push({ title: 'FUSION  ·  ' + RELIC[f.a].name.toUpperCase() + ' + ' + RELIC[f.b].name.toUpperCase(), name: f.name, sub: f.desc, col: FUSE_COL, t: 300, T: 300 });
   lastPickZone = zi; offer = null; bufAct = null; bufJump = 0; for (const k in pressed) pressed[k] = false;
   if (id === 'spare' && player.armed) player.offhand = true;
   if (id === 'ward') wardLeft++;
@@ -430,6 +517,7 @@ function stepPick() {
 }
 // a ring of force: staggers every foe inside it (bosses shrug off half)
 function shock(x, y, r, stun, except, col = '#bfe8ff') {
+  stun = Math.round(stun * stunK());
   for (const e of enemies) {
     if (e.dead || e === except || Math.abs(e.x - x) > r || Math.abs(e.y - y) > 34) continue;
     clearActions(e); e.stun = Math.max(e.stun, e.T.boss ? Math.round(stun * 0.5) : stun); e.vx = (e.x >= x ? 1 : -1) * 1.6; e.flash = 6; e.parried = false; e.riposteE = 0;
@@ -437,28 +525,33 @@ function shock(x, y, r, stun, except, col = '#bfe8ff') {
   impact(x, y - 8, col, r); lightFlash(x, y - 8, r * 1.4, '200,232,255', 1, 14); shake = Math.max(shake, 4);
 }
 // everything a build does when a foe falls
-function onFoeDeath(f, dir) {
+function onFoeDeath(f, dir, wound) {
   const how = blow;
   if (!buildsOn || practice || !player || player.dead) return;
+  for (let k = school('reaper') >= 2 ? 2 : 1; k > 0; k--) foeFell(f, dir, how, wound);      // grim harvest: every kill counts twice
+  if (school('falcon') >= 2) { player.rollCd = 0; player.airDashed = false; player.airJumps = 0; }      // updraft
+}
+function foeFell(f, dir, how, wound) {
   let n;
   if (rel('momentum')) momK = Math.min(6, momK + 1);
   if ((n = rel('flow')) && how === 'riposte') { player.riposteT = Math.max(player.riposteT, 36 + 18 * (n - 1)); player.cool = 0; player.ripFx = 10; }
   if ((n = rel('reaper'))) reapT = 40 + 20 * (n - 1);
   if ((n = rel('shards'))) {      // the fallen bursts: two shards, one each way, at a height chosen at random
     const y = f.y - STANCE_OFF[Math.floor(Math.random() * 3)], life = Math.round(60 * (1 + 0.4 * (n - 1)) / 5);
-    for (const d of [-1, 1]) projs.push({ x: f.x + d * 4, y, vx: d * 5, team: 'player', life, echo: true, shard: true });
+    for (const d of [-1, 1]) projs.push({ x: f.x + d * (wound ? 9 : 4), y, vx: d * 5, team: 'player', life, echo: true, shard: true });
     burst(f.x, y, 10, '#f4ead8', 1.8, 16, 0.04);
   }
   if ((n = rel('rush'))) rushT = 90 + 45 * (n - 1);
   if ((n = rel('cloak'))) player.invuln = Math.max(player.invuln, 45 + 20 * (n - 1));
   if ((n = rel('thunder')) && player.ripK && player.lunge > 0) { shock(f.x, f.y, 50 * (1 + 0.3 * (n - 1)), 50, f); sfx.parry(); }
   const others = enemies.filter(e => !e.dead && e !== f).sort((a, b) => Math.abs(a.x - f.x) - Math.abs(b.x - f.x));
-  if ((n = rel('dread')) && others[0]) { const e = others[0]; clearActions(e); e.stun = Math.max(e.stun, Math.round((30 + 15 * (n - 1)) * (e.T.boss ? 0.5 : 1))); e.flash = 5; toast(e.x, e.y - e.h - 6, 'DREAD', '#c9a8ff'); }
+  if ((n = rel('dread')) && others[0]) { const e = others[0]; clearActions(e); e.stun = Math.max(e.stun, Math.round((30 + 15 * (n - 1)) * stunK() * (e.T.boss ? 0.5 : 1))); e.flash = 5; toast(e.x, e.y - e.h - 6, 'DREAD', '#c9a8ff'); }
+  if (fuse('tempest') && how === 'riposte' && others[0] && !bolts.some(b => b.e === others[0])) { bolts.push({ e: others[0], t: 14 }); toast(player.x, player.y - 32, 'TEMPEST', FUSE_COL); }
   if ((n = rel('spare')) && ++spareK >= SPARE_EVERY[Math.min(n, 4) - 1]) { spareK = 0; if (player.armed && !player.offhand) { player.offhand = true; toast(player.x, player.y - 22, 'TWO BLADES', '#9fe8ff'); } }
   if ((n = rel('storm')) && ++stormN >= (n >= 2 ? 2 : 3)) { stormN = 0; const near = enemies.filter(e => !e.dead && e !== f).sort((a, b) => Math.abs(a.x - player.x) - Math.abs(b.x - player.x))[0]; if (near) bolts.push({ e: near, t: 14 }); }
 }
 function updateBuild() {
-  if (rushT > 0) rushT--;
+  if (rushT > 0 && !(fuse('tide') && (queue.length || enemies.some(e => !e.dead)))) rushT--;      // blood tide: the rush holds while anyone still stands
   if (reapT > 0) { reapT--; if (player && !player.dead && tick % 3 === 0) burst(player.x + rnd(-3, 3), player.y - rnd(4, 20), 1, '#3a0a26', 0.5, 18, -0.01); }   // the reaper's moment: a wisp of dark smoke
   for (const b of bolts) {
     if (--b.t > 0) continue;
@@ -470,6 +563,27 @@ function updateBuild() {
   bolts = bolts.filter(b => !b.done);
   for (const b of boltFx) b.t++; boltFx = boltFx.filter(b => b.t < 14);
 }
+// the Astronomer calls stars down on where you stand: a ring of light marks the spot, and a moment later the star lands in it.
+// One star at first, two once wounded, three at the last.
+function updateStars() {
+  for (const e of enemies) {
+    if (!e.T.starcall || e.dead || e.entering || player.dead || e.stun > 0 || e.down > 0) continue;
+    const fr = e.hp / e.T.hp, every = fr > 0.67 ? 190 : fr > 0.34 ? 160 : 130;
+    if ((e.starT = (e.starT || 0) + 1) < every) continue;
+    e.starT = 0; sfx.tell(); burst(e.x, e.y - e.h - 2, 12, e.T.accent, 1.3, 26, -0.03); lightFlash(e.x, e.y - e.h, 40, '200,170,255', 0.8, 14);
+    const offs = fr > 0.67 ? [0] : fr > 0.34 ? [0, Math.random() < 0.5 ? -38 : 38] : [-38, 0, 38];
+    offs.forEach((o, i) => { const x = clamp(player.x + player.vx * 12 + o, zoneL() + 6, zoneR() - 6); starfalls.push({ x, gy: groundYAt(x, player.y - 2) ?? GROUND, t: 56 + i * 9, t0: 56 + i * 9 }); });
+  }
+  for (const s of starfalls) {
+    if (--s.t > 0) continue;
+    s.done = true; const gy = s.gy;
+    boltFx.push({ x: s.x, y: gy - 10, t: 0, seed: Math.random() * 99, star: true });
+    sfx.thud(); sfx.shatter(); lightFlash(s.x, gy - 8, 90, '215,190,255', 1, 16); shake = Math.max(shake, 6);
+    burst(s.x, gy - 2, 16, '#e6d4ff', 2.4, 24, 0.05); scar(s.x, gy, 1); dust(s.x, gy, 8);
+    if (!player.dead && Math.abs(player.x - s.x) < 7.5) kill(player, player.x >= s.x ? 1 : -1);
+  }
+  if (starfalls.length) starfalls = starfalls.filter(s => !s.done);
+}
 // foes harden with every landing: quicker to react and strike, a little faster, more of them, and elites that take two hits
 function scaleFoe(e) {
   const k = threat(); if (!k) return;
@@ -478,7 +592,7 @@ function scaleFoe(e) {
   if (B.tell) T.tell = Math.max(12, Math.round(B.tell * (1 - 0.016 * k)));
   T.aggr = Math.min(0.95, B.aggr + 0.012 * k); T.speed = B.speed * (1 + 0.012 * k);
   if (B.parry) T.parry = Math.min(0.6, B.parry + 0.008 * k);
-  if (B.boss) T.hp = B.hp + Math.floor(k / 10);   // (a longer climb should not make its last bosses a slog)
+  if (B.boss) T.hp = B.hp + Math.min(2, Math.floor(k / 10));   // (a longer climb should not make its last bosses a slog)
   else if (k >= 3 && Math.random() < Math.min(0.45, 0.06 * (k - 2))) { T.hp = 2; T.elite = true; T.name = 'Elite ' + B.name; }
   e.T = T; e.hp = T.hp;
 }
@@ -509,6 +623,9 @@ const COSMETICS = {
   twinblade: [{ id: 'twin_sash', name: 'Vine Sash', slot: 'sash', props: { sash: '#c8ff6a' }, col: '#c8ff6a' }],
   gardener: [{ id: 'gardener_cape', name: "Gardener's Mantle", slot: 'cape', props: { cape: '#2a4a20' }, col: '#e8ff8a' },
              { id: 'gardener_mask', name: 'Lily Mask', slot: 'face', props: { mask: '#e6f0d0' }, col: '#e6f0d0' }],
+  bulwark: [{ id: 'bulwark_sash', name: 'Star Sash', slot: 'sash', props: { sash: '#c9a8ff' }, col: '#c9a8ff' }],
+  astronomer: [{ id: 'astronomer_cape', name: "Astronomer's Mantle", slot: 'cape', props: { cape: '#34205e' }, col: '#d0b0ff' },
+               { id: 'astronomer_mask', name: 'Moon Mask', slot: 'face', props: { mask: '#efe6ff' }, col: '#efe6ff' }],
   warden:  [{ id: 'warden_crown', name: "Warden's Crown", slot: 'head', props: { crown: '#ffd54a' }, col: '#ffd54a' },
             { id: 'warden_cape', name: 'Crimson Cape', slot: 'cape', props: { cape: '#5c1218' }, col: '#ff5a5a' }],
 };
@@ -580,6 +697,7 @@ function nearProp(f) {
 }
 function shatterProp(p, dir) {
   const c = PROP_COL[p.kind];
+  if (p.fly && fuse('shrapnel')) { const base = p.tg ? p.tg.y : (groundYAt(p.x, 100) ?? GROUND); for (const d of [-1, 1]) projs.push({ x: p.x - d * 6, y: base - STANCE_OFF[Math.floor(Math.random() * 3)], vx: d * 5, team: 'player', life: 15, echo: true, shard: true }); burst(p.x, p.y, 10, '#f4ead8', 1.8, 16, 0.04); }
   if (p.fly && rel('flask')) { shock(p.x, Math.min(p.y, GROUND + 14), 30 + 10 * (rel('flask') - 1), 40, null, '#ffd27a'); for (let i = 0; i < 14; i++) parts.push({ x: p.x, y: p.y, vx: rnd(-2.6, 2.6), vy: rnd(-2.8, -0.2), life: rnd(30, 60), grav: 0.15, spark: true, b: 0 }); }
   for (let i = 0; i < 12; i++) parts.push({ x: p.x, y: p.y, vx: dir * rnd(-0.6, 2.2) + rnd(-0.8, 0.8), vy: rnd(-2.6, -0.2), life: rnd(50, 80), grav: 0.16, color: i % 3 ? c : mixHex(c, '#000000', 0.4), stick: true, r: rnd(0.16, 0.34), debris: true });
   dust(p.x, p.y, 5);
@@ -615,7 +733,7 @@ function updateProps() {
     if (hit) {
       if (hit.parry > 0) { sparks(p.x, p.y); sfx.parry(); }       // batted out of the air
       else {
-        clearActions(hit); hit.stun = Math.round((hit.T.boss ? 22 : 46) * (1 + 0.5 * rel('arm'))); hit.parried = false; hit.riposteE = 0; hit.vx = dir * 1.9; hit.flash = 6;
+        clearActions(hit); hit.stun = Math.round((hit.T.boss ? 22 : 46) * (1 + 0.5 * rel('arm')) * stunK()); hit.parried = false; hit.riposteE = 0; hit.vx = dir * 1.9; hit.flash = 6;
         impact(p.x, p.y, '#fff0d0', 14); freeze = 4; shake = Math.max(shake, 4); toast(hit.x, hit.y - hit.h - 6, 'STUNNED', '#ffe39a');
       }
       shatterProp(p, dir); continue;
@@ -628,7 +746,7 @@ function newGame(startZone_ = 0, practice_ = false) {
   practice = practice_; touched = 0;
   freeze = 0; shake = 0;
   deaths = 0; kills = 0; timeF = 0;
-  relics = {}; relicOrder = []; offer = null; pickAt = 0; lastPickZone = startZone_ - 1; wardLeft = 0; phoenixUsed = 0; momK = 0; reapT = 0; rushT = 0; stormN = 0; spareK = 0; bolts = []; boltFx = [];
+  relics = {}; relicOrder = []; offer = null; pickAt = 0; lastPickZone = startZone_ - 1; wardLeft = 0; phoenixUsed = 0; momK = 0; reapT = 0; herald = []; rushT = 0; stormN = 0; spareK = 0; bolts = []; boltFx = []; starfalls = [];
   swords = []; projs = []; parts = []; enemies = []; loot = []; scars = []; bleeders = []; slowmo = 0; fin = null; toasts.length = 0; impacts.length = 0; rays = []; hitFrame = 0; kickX = kickY = zoomKick = aberr = 0; lights.length = 0; ripples = []; resetBanners(); resetHangers(); prints = []; bufAct = null; bufJump = 0;
   player = makeFighter(startZone_ * ZW + 40, GROUND, 'player');
   camX = startZone_ * ZW; respawnT = 0; provideT = 0; speech = null;
@@ -643,7 +761,7 @@ function startZone(i) {
   resetProps();
   queue = practice ? [practiceFoe] : ZONES[i].enemies.slice();
   if (threat() && queue.length && !zoneBoss(i)) for (let n = extraFoes(); n > 0; n--) queue.push(ZONES[i].enemies[Math.floor(Math.random() * ZONES[i].enemies.length)]);   // the higher the landing, the more of them
-  wardLeft = rel('ward'); pickAt = 0; bolts = []; momK = 0; reapT = 0;
+  wardLeft = rel('ward') + (school('oath') ? 1 : 0); pickAt = 0; bolts = []; starfalls = []; momK = 0; reapT = 0;
   if (rel('spare') && player && player.armed) player.offhand = true;
   if (rel('price') && player) { player.armed = false; player.offhand = false; player.unarmedT = 0; }   // the blood price: every landing begins bare-handed
   cleared = queue.length === 0; leadFoe = null; foeThrowT = 0; lastAlive = 0;
@@ -682,6 +800,15 @@ function bodyBox(f) {
 function pointIn(x, y, b) { return x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h; }
 function zoneL() { return zi * ZW + 4; }
 function zoneR() { return (zi + 1) * ZW - 4; }
+// a shield-bearer's shield covers his whole front while he stands ready. It is out of the way while he draws back to strike,
+// lunges, stands overextended, reels or lies stunned, and it never covers his back.
+function shieldUp(e, fromX) { return !!(e.T && e.T.shield) && !e.shieldOff && !e.dead && e.stun <= 0 && e.down <= 0 && e.over <= 0 && e.roll <= 0 && e.prep <= 0 && e.lunge <= 0 && e.windup <= 0 && e.slash <= 0 && (fromX - e.x) * e.facing > 0; }
+function shieldBlock(e, x, y) { sparks(x, y); impact(x, y, '#d8c8ff', 12); e.flash = 3; e.shieldT = 8; sfx.clang(); }
+function breakShield(e, dir) {      // a heavy lunge splits it for good
+  e.shieldOff = true; clearActions(e); e.stun = 34; e.vx = dir * 2.6; e.flash = 8; e.parried = false;
+  for (let i = 0; i < 14; i++) parts.push({ x: e.x + e.facing * 4, y: e.y - 11, vx: dir * rnd(-0.4, 2.4) + rnd(-0.8, 0.8), vy: rnd(-2.8, -0.2), life: rnd(50, 80), grav: 0.16, color: i % 3 ? '#4a3c70' : '#d8c8ff', stick: true, r: rnd(0.18, 0.36), debris: true });
+  toast(e.x, e.y - e.h - 6, 'SHIELD BROKEN', '#d8c8ff'); sfx.shatter(); freeze = 7; shake = 6; slam(e.x, e.y - 11, dir, 1.2); impact(e.x + e.facing * 4, e.y - 11, '#d8c8ff', 20);
+}
 function bladeBusy(f) { return f.parry > 0 || f.slash > 0 || f.windup > 0 || f.plunge || f.prep > 0; }   // a blade drawn back for a thrust guards nothing
 
 // ---------- physics ----------
@@ -754,7 +881,7 @@ function spawnCrows(i) {
   for (const b of banners) if (b.x > z && b.x < z + ZW) spots.push([b.x + rnd(-3, 3), BANNER_TOP - 0.5]);
   for (const p of platforms) if (p.x >= z && p.x < z + ZW) spots.push([p.x + p.w * rnd(0.25, 0.75), p.y]);
   for (let k = 0; k < 2; k++) { const x = z + rnd(150, 300), gy = groundYAt(x, 100); if (gy !== null && gy >= GROUND - 20) spots.push([x, gy]); }
-  const act = ZONES[i].act, kind = act === 1 ? 'rat' : act === 4 ? 'moth' : act === 5 ? 'bat' : 'crow';
+  const act = ZONES[i].act, kind = act === 1 ? 'rat' : act === 4 ? 'moth' : act === 6 ? 'bat' : 'crow';
   if (kind === 'rat') { spots.length = 0; for (let k = 0; k < 4; k++) { const x = z + rnd(90, 310), gy = groundYAt(x, 100); if (gy !== null && gy >= GROUND - 20) spots.push([x, gy]); } }
   if (kind === 'bat') { spots.length = 0; for (const p of platforms) if (p.x >= z && p.x < z + ZW) for (let k = 0; k < 3; k++) spots.push([p.x + p.w * rnd(0.15, 0.85), p.y + 2.4]); spots.sort(() => Math.random() - 0.5).splice(6); }
   for (const [x, y] of spots) if (x > z + 75 && Math.random() < 0.7) crows.push({ x, y, fly: false, kind, dir: Math.random() < 0.5 ? -1 : 1, t: rnd(0, 200), vx: 0, vy: 0 });
@@ -1007,8 +1134,9 @@ function kill(f, dir) {
     toast(f.x, f.y - 26, 'TOUCHED', '#ff8a8a'); sfx.hurt(); freeze = 5; shake = 3; touched++;
     return;
   }
-  if (f === player && wardLeft > 0 && rel('ward')) {     // the ward takes the blow instead
+  if (f === player && wardLeft > 0 && buildsOn) {     // the ward takes the blow instead
     wardLeft--; f.invuln = 55; f.stun = 0; f.vx = dir * 2; clearActions(f);
+    if (school('oath') >= 2) { const by = enemies.filter(e => !e.dead).sort((a, b) => Math.abs(a.x - f.x) - Math.abs(b.x - f.x))[0]; if (by) { bolts.push({ e: by, t: 14 }); toast(by.x, by.y - by.h - 6, 'RETRIBUTION', '#ffd54a'); } }
     shock(f.x, f.y, 36, 34, null, '#ffe39a'); sparks(f.x - dir * 4, f.y - 10); toast(f.x, f.y - 26, 'WARDED', '#ffe39a'); sfx.parry(); freeze = 8; slam(f.x, f.y - 10, dir, 0.9);
     return;
   }
@@ -1020,11 +1148,12 @@ function kill(f, dir) {
     for (const e of enemies) if (!e.dead && Math.abs(e.x - f.x) < 62 && Math.abs(e.y - f.y) < 34) { e.invuln = 0; strike(e, e.x >= f.x ? 1 : -1, 'phoenix'); }
     return;
   }
-  const dmg = f.team === 'enemy' ? 1 + rel('mark') : 1;
+  const dmg = f.team === 'enemy' ? 1 + rel('mark') + (school('brawl') >= 2 && (f.stun > 0 || f.down > 0) ? 1 : 0) : 1;
   if (f.hp > dmg) {
     f.hp -= dmg; f.invuln = 50; f.stun = 22; f.flash = 8; f.vx = dir * 3; clearActions(f);
     spray(f.x, f.y - 10, dir, 16, bloodOf(f)); sfx.hurt(); freeze = 6; shake = 5;
     f.hitW = 4; slam(f.x, f.y - 10, dir, 1.1); impact(f.x, f.y - 10, '#fff0d0', 18, dir);
+    if (f.team === 'enemy' && school('reaper')) onFoeDeath(f, dir, true);      // first blood: a wound is as good as a kill to your relics
     return;
   }
   f.dead = true; f.deadT = 0; f.vx = dir * 1.6; f.vy = -1.6;
@@ -1101,6 +1230,7 @@ function tryParry(def, att) {
   const pf = mine ? rel('perfect') : 0;
   if (pf && (def.parryMax || 10) - def.parryWas < 5 + 3 * (pf - 1)) {      // a parry at the last instant: the attacker dies on the spot
     att.invuln = 0; strike(att, def.facing, 'parry');
+    if (fuse('knell')) { for (const e of enemies) if (!e.dead && e !== att && Math.abs(e.x - def.x) < 70 && Math.abs(e.y - def.y) < 34) { e.invuln = 0; strike(e, e.x >= def.x ? 1 : -1, 'parry'); } toast(def.x, def.y - 42, 'KNELL', FUSE_COL); sfx.bell(); }
     toast(def.x, def.y - 32, 'PERFECT', '#ffc84a'); lightFlash(def.x + def.facing * 6, def.y - 13, 110, '255,220,140', 1, 16);
   }
   return true;
@@ -1163,7 +1293,10 @@ function plungeLand(f) {
   if (pm > 1) { impact(f.x, f.y - 4, '#ffd9a0', 26 * pm); lightFlash(f.x, f.y - 6, 40 * pm, '255,220,170', 1, 12); shake = 8; }
   for (const t of foes) {
     if (t.dead || !t.onGround || Math.abs(t.x - f.x) > 26 * pm || Math.abs(t.y - f.y) > 6) continue;
-    t.stun = Math.max(t.stun, Math.round(26 * pm)); t.vx = (t.x > f.x ? 1 : -1) * 2.4; clearActions(t);
+    t.stun = Math.max(t.stun, Math.round(26 * pm * (f === player ? stunK() : 1))); t.vx = (t.x > f.x ? 1 : -1) * 2.4; clearActions(t);
+    if (f === player && fuse('crater')) {      // crater: flat on their backs, blades torn away
+      t.stun = 0; t.down = Math.round(45 * stunK() * (t.T.boss ? 0.5 : 1)); if (t.armed && !t.T.grip) dropSword(t, t.x > f.x ? 1 : -1); toast(t.x, t.y - t.h - 6, 'CRATER', FUSE_COL);
+    }
   }
 }
 function clash(a, b, kb = 2.2) {
@@ -1223,7 +1356,7 @@ function unarmedHits(a, b) {
       const hx = b.x - a.facing * 2, hy = a.y - (k === 'front' ? 8 : k === 'upper' ? 14 : 12);
       sfx.strike(k);
       if (bruise(b, a, st, k)) {
-        b.stun = b.T && b.T.boss ? 10 : 18; clearActions(b); b.flash = 5;
+        b.stun = Math.round((b.T && b.T.boss ? 10 : 18) * (a === player ? stunK() : 1)); clearActions(b); b.flash = 5;
         b.vx = a.facing * st.push; if (st.lift) { b.vy = -st.lift; b.onGround = false; }
         burst(hx, hy, st.kick ? 9 : 6, st.col, st.kick ? 2 : 1.5, 11, 0); impact(hx, hy, st.col, st.kick ? 16 : 11);
         shake = st.kick ? 3 : 2; freeze = Math.max(freeze, st.kick ? 4 : 3);
@@ -1261,9 +1394,16 @@ function combat() {
     if (now) {
       e.contactT++;
       if (p.lunge > 0 || e.lunge > 0) {
-        if (p.heavyL && !e.heavyL) { e.heavyHits = (e.heavyHits || 0) + 1; disarm(e, p); const rm = rel('ram'); if (rm && !e.dead) { clearActions(e); e.stun = 0; e.down = Math.round((50 + 20 * (rm - 1)) * (e.T.boss ? 0.5 : 1)); e.vx = p.facing * 2.8; dust(e.x, e.y, 8); toast(e.x, e.y - e.h - 6, 'FLATTENED', '#ffd9a0'); } }
+        if (p.heavyL && !e.heavyL) { e.heavyHits = (e.heavyHits || 0) + 1; disarm(e, p); const rm = rel('ram'); if (rm && !e.dead) { clearActions(e); e.stun = 0; e.down = Math.round((50 + 20 * (rm - 1)) * stunK() * (e.T.boss ? 0.5 : 1)); e.vx = p.facing * 2.8; dust(e.x, e.y, 8); toast(e.x, e.y - e.h - 6, 'FLATTENED', '#ffd9a0'); } }
         else if (e.heavyL && !p.heavyL) disarm(p, e);
-        else { const onGuard = e.lunge > 0 && p.lunge <= 0; clash(p, e); if (onGuard && rel('glass')) shatter(p); const ig = rel('guard'); if (onGuard && ig) { e.stun = Math.max(e.stun, Math.round((16 + 8 * (ig - 1)) * (e.T.boss ? 0.5 : 1))); e.flash = 5; toast(e.x, e.y - e.h - 6, 'STAGGERED', '#bfe8ff'); } }
+        else if (p.lunge > 0 && e.lunge <= 0 && p.remiseOn && school('point') >= 2) { p.remiseOn = false; disarm(e, p); toast(e.x, e.y - e.h - 6, 'BREAKING POINT', '#ffe9c0'); }
+        else if (p.lunge > 0 && e.lunge <= 0 && p.offhand && fuse('twinfang') && !shieldUp(e, p.x)) { sparks((p.x + e.x) / 2, stanceY(p)); toast(p.x, p.y - 26, 'TWIN FANGS', FUSE_COL); strike(e, p.facing, p.ripK ? 'riposte' : 'thrust'); }
+        else {
+          const onGuard = e.lunge > 0 && p.lunge <= 0, mine = p.lunge > 0 && e.lunge <= 0; clash(p, e); if (onGuard && rel('glass')) shatter(p);
+          const ig = rel('guard'); if (onGuard && ig) { e.stun = Math.max(e.stun, Math.round((16 + 8 * (ig - 1)) * stunK() * (e.T.boss ? 0.5 : 1))); e.flash = 5; toast(e.x, e.y - e.h - 6, 'STAGGERED', '#bfe8ff'); }
+          if (onGuard && p.armed && school('answer') >= 2) { p.riposteT = Math.max(p.riposteT, 24 + 9 * rel('steady')); p.cool = 0; p.ripFx = 10; }      // steel answers steel
+          if (mine && p.armed && school('point')) { p.riposteT = Math.max(p.riposteT, 26); p.cool = 0; p.remise = true; p.ripFx = 10; toast(p.x, p.y - 26, 'REMISE', '#ffe9c0'); }      // remise
+        }
       } else {
         const d = Math.abs(e.x - p.x), min = reach(p) + reach(e) - 8;
         if (d < min) { p.x -= p.facing * 0.6; e.x -= e.facing * 0.6; }
@@ -1271,6 +1411,14 @@ function combat() {
     } else {
       e.contactT = 0;
       let ph = bladeHits(p, e), eh = bladeHits(e, p);
+      if (ph && shieldUp(e, p.x)) {      // the point rings off the shield (a heavy lunge goes straight through it)
+        ph = false;
+        if (p.lunge <= 0) { p.x -= p.facing * 0.6; if (p.vx * p.facing > 0) p.vx = 0; }      // a resting point just rests against it
+        else {
+          if (p.heavyL) breakShield(e, p.facing); else { shieldBlock(e, e.x + e.facing * 5, stanceY(p)); freeze = 4; shake = 3; }
+          p.lunge = 0; p.heavyL = false; p.vx = -p.facing * 2.2; p.cool = Math.max(p.cool, 10);
+        }
+      }
       if (ph && tryParry(e, p)) ph = false;
       if (eh && tryParry(p, e)) eh = false;
       if (ph && eh) clash(p, e, 2.7);            // both blades land at once: steel rings, nobody dies
@@ -1307,8 +1455,9 @@ function faceUpdate(f, move) {
 function thrust(f, rip, deep) {
   const isP = f.team === 'player';
   f.prep = 0; f.lunge = 12; f.heavyL = false; f.cool = isP ? Math.max(6, Math.round(((f.offhand ? 12 : 16) - 2 * rel('wrist') - (rushT > 0 && rel('rush') ? 4 : 0) - Math.floor(momK * rel('momentum') / 3)) * (rel('glass') ? 0.67 : 1) * (rel('berserk') ? 0.5 : 1))) : 24; f.atkId++;
-  f.ripK = !!rip;
-  if (isP && f === player && rel('echo')) projs.push({ x: f.x + f.facing * 10, y: stanceY(f), vx: f.facing * 6.5, team: 'player', life: Math.round(55 * (1 + 0.35 * (rel('echo') - 1)) / 6.5), echo: true });   // the ghost of the thrust flies on ahead
+  f.ripK = !!rip; f.remiseOn = !!rip && !!f.remise; f.remise = false;
+  if (f === player && !rip && f.onGround && f.vx * f.facing > 1.1 && fuse('fleche')) deep = true;      // flèche: a thrust on the run
+  if (isP && f === player && rel('echo')) for (const st of fuse('volley') ? [0, 1, 2] : [f.stance]) projs.push({ x: f.x + f.facing * 10, y: stanceY(f, st), vx: f.facing * 6.5, team: 'player', life: Math.round(55 * (1 + 0.35 * (rel('echo') - 1)) / 6.5), echo: true });   // the ghost of the thrust flies on ahead
   // foes lunge deep from out of your reach. Your own quick thrust is a short step; a held one, or a riposte, is a full lunge
   f.vx += f.facing * (f.dashNext ? 5.5 : rip || deep ? 3 : isP || !f.onGround ? 1 : 4.2);
   f.dashNext = false; if (rip) { f.riposteT = 0; f.ripFx = 10; }
@@ -1322,11 +1471,11 @@ function control(f, inp) {
   if (f.stun > 0) { f.stun = Math.max(0, f.stun - 1 - salt); f.vx *= 0.85; return; }
   if (f.down > 0) { f.down = Math.max(0, f.down - 1 - salt); f.vx *= 0.85; return; }
   if (f.over > 0) { f.over--; f.vx *= 0.8; return; }                                   // overextended after a thrust that found nothing: wide open
-  if (f.roll > 0) { f.roll--; f.vx = f.rollDir * 2.3; if (f.roll === 0 && f.shadowAfter) { f.shadowAfter = false; shadowStep(f); } return; }
-  if (f.hop > 0) { f.hop--; f.vx = -f.facing * (f.hop > 3 ? 2.6 : 1.1); return; }      // quick hop back, blade still up
+  if (f.roll > 0) { f.roll--; f.vx = f.rollDir * 2.3; if (f.roll === 0 && f.shadowAfter) { f.shadowAfter = false; shadowStep(f); } if (f.roll === 0) passata(f); return; }
+  if (f.hop > 0) { f.hop--; f.vx = -f.facing * (f.hop > 3 ? 2.6 : 1.1); if (f.hop === 0) passata(f); return; }      // quick hop back, blade still up
   if (f.kick) { if (f.onGround) { f.kick = false; f.stun = 6; } return; }
   if (f.plunge) { if (f.onGround) { f.plunge = false; plungeLand(f); } return; }
-  if (f.dash > 0) { f.dash--; f.vx = f.dashDir * 3.6; f.vy = Math.min(f.vy, 0.2); return; }
+  if (f.dash > 0) { f.dash--; f.vx = f.dashDir * 3.6; f.vy = Math.min(f.vy, 0.2); if (f.dash === 0) passata(f); return; }
   if (f.windup > 0) {
     f.windup--; f.vx *= 0.75;
     if (f.windup === 0) { f.lunge = 16; f.heavyL = true; f.vx = f.facing * 2.6; sfx.heavy(); }
@@ -1378,7 +1527,7 @@ function control(f, inp) {
     if (f.armed) {
       if (!f.onGround && inp.down) { f.plunge = true; f.vy = 5; f.vx *= 0.3; f.cool = 20; f.dashNext = false; sfx.swish(); }
       else if (!f.onGround) thrust(f, false);
-      else if (isP && f.riposteT > 0) thrust(f, true);                                   // the riposte: no wind-up at all
+      else if (isP && (f.riposteT > 0 || (f === player && f.invuln > 0 && fuse('umbra')))) thrust(f, true);                                   // the riposte: no wind-up at all
       else {
         f.prep = isP ? 4 : Math.round((inp.quick ? Math.max(17, Math.round((f.T.tell || 20) * 0.85)) : (f.T.tell || 20)) * (1 + 0.1 * rel('eye')));
         f.prepT = 0; f.atkId++; f.lunge = 0;
@@ -1394,7 +1543,12 @@ function control(f, inp) {
   if (inp.parryP && f.armed && f.cool <= 0 && !(f === player && rel('berserk'))) { f.parry = f.parryMax = f === player && rel('bell') ? 16 : 10; f.cool = isP ? 20 : 26; f.lunge = 0; f.did = true; }
   if (inp.throwP && f.armed && f.cool <= 0) {
     const bh = f === player ? rel('balance') : 0, tv = 5.5 * (1 + 0.25 * bh), tc = 1 - Math.min(0.6, 0.2 * bh);
-    projs.push({ x: f.x + f.facing * 6, y: stanceY(f), vx: f.facing * tv, team: f.team, life: Math.round(80 * 5.5 / tv) });
+    let ty = stanceY(f);
+    if (f === player && school('flight')) {      // true flight: it leaves the hand already on the open line
+      const t = enemies.filter(e => !e.dead && (e.x - f.x) * f.facing > 0 && Math.abs(e.x - f.x) < 220 && Math.abs(e.y - f.y) < 26).sort((a, b) => Math.abs(a.x - f.x) - Math.abs(b.x - f.x))[0];
+      if (t) ty = t.armed && !bladeBusy(t) ? stanceY(t, otherStance(t.stance)) : t.y - 10;
+    }
+    projs.push({ x: f.x + f.facing * 6, y: ty, vx: f.facing * tv, team: f.team, life: Math.round(80 * 5.5 / tv) });
     if (f === player && rel('hydra')) for (const s of [0, 1, 2]) if (s !== f.stance) projs.push({ x: f.x + f.facing * 6, y: stanceY(f, s), vx: f.facing * tv, team: 'player', life: Math.round(80 * 5.5 / tv), echo: true, hydra: true });
     if (f.team !== 'player') foeThrowT = 150;
     if (f.offhand) { f.offhand = false; f.cool = Math.round(12 * tc); sfx.throw(); }
@@ -1530,14 +1684,14 @@ function aiInput(e) {
     // late for them; hesitate and they catch it (or wait out their parry and then strike).
     if (e.parried) {
       e.parried = false;
-      if (T.parry && dist < 44 && Math.random() < Math.min(0.9, T.parry * 2.2)) { inp.parryP = true; e.cool = 0; return inp; }
+      if (T.parry && !school('answer') && dist < 44 && Math.random() < Math.min(0.9, T.parry * 2.2)) { inp.parryP = true; e.cool = 0; return inp; }
     }
     // answering your thrust: decided once, the moment your blade draws back. Parriers parry on sight (so a held
     // wind-up baits the parry out), the nimble hop away, the rest trust their guard.
     if (p.atkId !== e.sawAtk && (p.prep > 0 || p.lunge > 0) && !p.heavyL) {
       e.sawAtk = p.atkId; e.resp = null;
       if (dist < 46 && e.riposteE <= 0) {
-        const r = Math.random(), pp = T.parry ? Math.min(0.85, T.parry * 2) : 0, hp = canHop() ? (T.hop || 0) * 0.4 : 0;
+        const r = Math.random(), pp = T.parry && !(p.ripK && p.lunge > 0 && school('answer')) ? Math.min(0.85, T.parry * 2) : 0, hp = canHop() ? (T.hop || 0) * 0.4 : 0;
         e.resp = r < pp ? 'parry' : r < pp + hp ? 'hop' : null; e.respT = T.boss ? 3 : 4;
       }
     }
@@ -1653,7 +1807,8 @@ function stepPlay() {
       parts.push({ x: f.x + f.facing * (reach(f) - 1 - Math.random() * 5), y: stanceY(f) + 0.3, vx: 0, vy: 0.2, life: 60, grav: 0.12, color: '#8a0c14', stick: true, r: 0.28 });
   }
 
-  updateProps(); updateBuild();
+  updateProps(); updateBuild(); updateStars();
+  if (herald.length && --herald[0].t <= 0) herald.shift();
   // ---- the world reacts ----
   const everyone = [player, ...enemies];
   for (const f of everyone) if (!f.dead) updateCloth(f);
@@ -1666,7 +1821,7 @@ function stepPlay() {
     for (const f of everyone) if (!f.dead && Math.abs(f.x - t) < 12 && Math.abs(f.vx) > 1.7 && f.y > 122) L.v += f.vx * 0.07;
     for (const pr of projs) if (Math.abs(pr.x - t) < 5 && pr.y < 142) L.v += Math.sign(pr.vx) * 0.5;
     L.v -= L.x * 0.09; L.v *= 0.9; L.x = clamp(L.x + L.v, -3.4, 3.4);
-    if (Math.random() < 0.11) parts.push({ x: t + rnd(-0.9, 0.9), y: 119.5, vx: rnd(-0.14, 0.14) + L.x * 0.15, vy: rnd(-0.55, -0.2), life: rnd(55, 130), grav: -0.003, ember: true, seed: Math.random() * 9, cool: ZONES[Math.floor(t / ZW)].act === 5 });
+    if (Math.random() < 0.11) parts.push({ x: t + rnd(-0.9, 0.9), y: 119.5, vx: rnd(-0.14, 0.14) + L.x * 0.15, vy: rnd(-0.55, -0.2), life: rnd(55, 130), grav: -0.003, ember: true, seed: Math.random() * 9, cool: ZONES[Math.floor(t / ZW)].act === 6 });
   }
   for (const b of banners) {
     if (b.x < camX - 20 || b.x > camX + W + 20) continue;
@@ -1750,10 +1905,11 @@ function stepPlay() {
         f.heavyL = false;
       }
     }
-    if (f.riposteT > 0) f.riposteT--;
+    if (f.riposteT > 0) f.riposteT--; else if (f.remise) f.remise = false;
     if (f.glint > 0) f.glint--;
+    if (f.shieldT > 0) f.shieldT--;
     if (f.ripFx > 0) f.ripFx--;
-    if (f.slash > 0) { f.slash--; if (f.slash === 18 && f.team !== 'player' && f.T.slashTell) sfx.slash(); }
+    if (f.slash > 0) { f.slash--; if (f.slash === 18 && f.team !== 'player' && f.T.slashTell) sfx.slash(); if (f === player && f.slash === 12 && f.armed && fuse('razor')) projs.push({ x: f.x + f.facing * 10, y: f.y - 10, vx: f.facing * 5.5, team: 'player', life: 14, echo: true, tall: true }); }
     if (f.parry > 0) f.parry--;
     if (f.cool > 0) f.cool--;
     if (f.rollCd > 0) f.rollCd--;
@@ -1774,6 +1930,10 @@ function stepPlay() {
     if (f === player && !f.armed && !f.dead && rel('ghost') && ++f.unarmedT > Math.max(45, 150 - 35 * (rel('ghost') - 1))) {
       f.armed = true; f.unarmedT = 0; f.stance = 1; f.prevStance = 1; burst(f.x + f.facing * 6, f.y - 11, 14, '#bfe8ff', 1.4, 24, 0); toast(f.x, f.y - 24, 'GHOST BLADE', '#bfe8ff'); sfx.pickup();
     }
+    if (f === player) {      // arsenal: the ghost blade fills the empty off hand too
+      if (f.armed && !f.offhand && !f.dead && fuse('arsenal')) { if ((f.arsenalT = (f.arsenalT || 0) + 1) > Math.round(Math.max(45, 150 - 35 * (rel('ghost') - 1)) * 1.6)) { f.offhand = true; f.arsenalT = 0; burst(f.x - f.facing * 3, f.y - 11, 12, '#bfe8ff', 1.3, 22, 0); toast(f.x, f.y - 24, 'ARSENAL', FUSE_COL); sfx.pickup(); } }
+      else f.arsenalT = 0;
+    }
   }
   updateScarf(player);
 
@@ -1785,6 +1945,7 @@ function stepPlay() {
       else {
         const dx = player.x - s.x, dy = player.y - 11 - s.y, L = Math.hypot(dx, dy) || 1, v = Math.min(L, 4.4 * (1 + 0.2 * (rel('lodestone') - 1)));
         if (s.age > 8) { s.x += dx / L * v; s.y += dy / L * v; s.vx = 0; s.vy = 0; s.onGround = false; }
+        if (s.age > 8 && fuse('boomerang')) for (const e of enemies) if (!e.dead && !(e.invuln > 0) && Math.abs(e.x - s.x) < 6 && s.y > e.y - e.h - 3 && s.y < e.y + 3 && !shieldUp(e, s.x - Math.sign(dx) * 8)) { strike(e, Math.sign(dx) || 1, 'throw'); toast(e.x, e.y - 30, 'BOOMERANG', FUSE_COL); }
         if (L < 7 && s.age > 8) { s.taken = true; if (player.armed) player.offhand = true; else { player.armed = true; player.stance = 1; player.prevStance = 1; player.unarmedT = 0; } sfx.pickup(); }
         if (s.age > 8) continue;
       }
@@ -1812,8 +1973,10 @@ function stepPlay() {
       if (!hit) continue;
       const facingIt = t.facing === -Math.sign(p.vx);
       const mg = t === player ? rel('mirror') : 0;
-      const blocks = t.armed && t.stun <= 0 && t.roll <= 0 && t.down <= 0 && facingIt &&
-        (t.parry > 0 || t.slash > 0 || (!bladeBusy(t) && (Math.abs(stanceY(t) - p.y) <= 3 || mg >= 2)));
+      const sh = t !== player && shieldUp(t, p.x - p.vx * 2);
+      if (sh) t.shieldT = 8;
+      const blocks = sh || (t.armed && t.stun <= 0 && t.roll <= 0 && t.down <= 0 && facingIt &&
+        (t.parry > 0 || t.slash > 0 || (!bladeBusy(t) && !p.tall && (Math.abs(stanceY(t) - p.y) <= 3 || mg >= 2))));
       if (blocks && mg) {      // mirror guard: the blade goes back the way it came
         p.team = 'player'; p.vx = -p.vx * 1.15; p.x += p.vx; p.life = 80; p.echo = false;
         sparks(p.x, p.y); sfx.parry(); freeze = 4; toast(t.x, t.y - 26, 'RETURNED', '#bfe8ff'); break;
@@ -1827,6 +1990,7 @@ function stepPlay() {
           p.bounce = (p.bounce || 0) + 1; p.vx = (next.x >= p.x ? 1 : -1) * Math.abs(p.vx); p.y = next.armed ? stanceY(next, otherStance(next.stance)) : next.y - 11; p.life = 80;
           sparks(p.x, p.y); toast(t.x, t.y - 30, 'RICOCHET', '#bfe8ff'); break;
         }
+        if (t.dead && !p.pierced && !p.shard && !p.tall && (!p.echo || p.hydra) && school('flight') >= 2) { p.pierced = true; p.life = Math.max(p.life, 40); continue; }      // pierce
       }
       else kill(t, Math.sign(p.vx));
       if (!p.echo) swords.push({ x: p.x, y: p.y, vx: -p.vx * 0.25, vy: -2.5, onGround: false, age: 0, home: p.team === 'player' && !!rel('lodestone') });
@@ -1951,6 +2115,7 @@ function updateParticles(dt = 1) {
     else if (wth === 'ash') { w.x += Math.sin(tick * 0.02 + w.p) * 0.3 * dt; w.y += 0.35 * w.s * dt; }
     else if (wth === 'petals') { w.x += (0.5 * w.s + Math.sin(tick * 0.03 + w.p) * 0.4) * dt; w.y += 0.3 * w.s * dt; }
     else if (wth === 'snow') { w.x += (-0.5 * w.s + Math.sin(tick * 0.025 + w.p) * 0.3) * dt; w.y += 0.6 * w.s * dt; }
+    else if (wth === 'stars') { w.x += -0.06 * w.s * dt; w.y += 0.04 * w.s * dt; }
     else if (wth === 'fireflies') { w.x += Math.sin(tick * 0.013 + w.p * 2) * 0.35 * dt; w.y += Math.cos(tick * 0.017 + w.p) * 0.22 * dt; }
     else { w.x += (-0.15 * w.s + Math.sin(tick * 0.02 + w.p) * 0.1) * dt; w.y -= 0.25 * w.s * dt; }
     if (w.y > H + 4) { w.y = -4; w.x = rnd(0, W + 60); }
@@ -2123,6 +2288,10 @@ const ACTS = [
     far: '#3e6a52', mid: '#24443a', near: '#142a24', haze: '140,200,140',
     cloudLit: [190, 230, 160], cloudDark: [14, 34, 30], fogc: [170, 220, 170],
     ground: '#7e9a84', rim: '#e8ffb0', banner: '#2a4a20', fg: '#040a08', grade: 'rgba(120,220,120,0.18)', grass: true, garden: true },
+  { sky: ['#05030f', '#120a2c', '#2a1654', '#4a2a7c', '#7a4aa8'], stars: true, moon: { x: 96, y: 46, r: 14, pale: true }, rays: false,
+    far: '#4a3a7a', mid: '#2e2252', near: '#1a1232', haze: '150,110,220',
+    cloudLit: [170, 140, 230], cloudDark: [22, 14, 48], fogc: [180, 150, 240],
+    ground: '#8a80a8', rim: '#e0d0ff', banner: '#3a2a6a', fg: '#07040e', grade: 'rgba(150,100,255,0.2)', astral: true },
   { sky: ['#030206', '#0e050b', '#240912', '#40101c', '#5e1822'], stars: true, moon: { x: 96, y: 46, r: 14 }, rays: false,
     far: '#3a1220', mid: '#250b14', near: '#17070d', haze: '120,30,40',
     cloudLit: [150, 46, 56], cloudDark: [18, 4, 8], fogc: [160, 50, 60],
@@ -2146,6 +2315,8 @@ const SHADOW_ACTS = [
     rim: '#c0d8f4', banner: '#050a16', haze: '170,205,250', glow: '180,215,255', gx: 96, gy: 120, cl: [170, 200, 240], cd: [8, 18, 42], fogc: [190, 215, 255] },
   { sky: ['#03100c', '#0a2a22', '#1e5038', '#4a8a46', '#b8cc66', '#f2f0b0'], far: '#4e8a5a', mid: '#24503a', near: '#10261c', fg: '#020604', ground: '#10261c',
     rim: '#e0ff9a', banner: '#04100a', haze: '170,230,150', glow: '210,250,150', gx: 214, gy: 128, cl: [150, 210, 130], cd: [6, 24, 16], fogc: [170, 230, 160] },
+  { sky: ['#05020f', '#150a34', '#34186a', '#6a3aa6', '#a878d8', '#e6d0ff'], far: '#6a4aa0', mid: '#34205e', near: '#160e2a', fg: '#04020a', ground: '#160e2a',
+    rim: '#d8c0ff', banner: '#0a0616', haze: '180,140,250', glow: '200,170,255', gx: 96, gy: 120, cl: [170, 130, 230], cd: [14, 8, 36], fogc: [190, 160, 250] },
   { sky: ['#040105', '#18030b', '#480a16', '#8c1422', '#d03a2c', '#ff8a58'], far: '#7a1420', mid: '#3c0812', near: '#200810', fg: '#050103', ground: '#200810',
     rim: '#ff7a5a', banner: '#0a0206', haze: '220,60,50', glow: '255,80,60', gx: 96, gy: 120, cl: [190, 54, 50], cd: [14, 2, 6], fogc: [205, 60, 60] },
   { sky: ['#263a6c', '#62609c', '#d08a98', '#ffb27a', '#ffdea2', '#fff8e2'], far: '#b87a8e', mid: '#76486c', near: '#2a1c30', fg: '#0a0610', ground: '#2a1c30',
@@ -2157,8 +2328,8 @@ for (const q of SHADOW_ACTS) { const n0 = q.near; q.near = mixHex(n0, q.rim, 0.1
 ACTS.forEach((A, i) => { const q = SHADOW_ACTS[i]; A.sh = q; q.clouds = cloudTex(q.cl, q.cd); q.fog = fogTex(q.fogc); });
 
 // ---------- a sky that travels with the climb ----------
-// Each zone sits somewhere on the journey 0 sunset -> 1 storm -> 2 foundry -> 3 frozen night -> 4 eclipse gardens -> 5 blood moon -> 6 dawn; palettes are blended between acts.
-const SKY_POS = [0, 0.1, 0.22, 0.34, 0.46, 1, 1.07, 1.16, 1.26, 1.38, 2, 2.08, 2.2, 2.3, 2.42, 3, 3.08, 3.18, 3.28, 3.42, 4, 4.08, 4.18, 4.28, 4.4, 5, 5.05, 5.11, 5.18, 5.3, 6];
+// Each zone sits somewhere on the journey 0 sunset -> 1 storm -> 2 foundry -> 3 frozen night -> 4 eclipse gardens -> 5 the observatory's violet night -> 6 blood moon -> 7 dawn; palettes are blended between acts.
+const SKY_POS = [0, 0.1, 0.22, 0.34, 0.46, 1, 1.07, 1.16, 1.26, 1.38, 2, 2.08, 2.2, 2.3, 2.42, 3, 3.08, 3.18, 3.28, 3.42, 4, 4.08, 4.18, 4.28, 4.4, 5, 5.07, 5.14, 5.21, 5.28, 5.35, 5.44, 6, 6.05, 6.11, 6.18, 6.3, 7];
 let skyPos = 0, dawnExtra = 0, skyKey = '', skyCache = null;
 function mixHex(a, b, t) { const A = hexRgb(a), B = hexRgb(b); return '#' + [0, 1, 2].map(i => Math.round(lerp(A[i], B[i], t)).toString(16).padStart(2, '0')).join(''); }
 function mixTriple(a, b, t) { const A = a.split(',').map(Number), B = b.split(',').map(Number); return [0, 1, 2].map(i => Math.round(lerp(A[i], B[i], t))).join(','); }
@@ -2168,7 +2339,7 @@ function mixRgba(a, b, t) {
 }
 function blendAct(pos, base, rise = 0, A0, B0) {     // A0/B0: blend a chosen pair of acts instead of two neighbours
   const i = clamp(Math.floor(pos), 0, ACTS.length - 2), t = A0 ? pos : clamp(pos - i, 0, 1), A = A0 || ACTS[i], B = B0 || ACTS[i + 1];
-  const o = { wet: base.wet, grass: base.grass, snow: base.snow, forge: base.forge, garden: base.garden };
+  const o = { wet: base.wet, grass: base.grass, snow: base.snow, forge: base.forge, garden: base.garden, astral: base.astral };
   o.sky = A.sky.map((c, k) => mixHex(c, B.sky[k], t));
   for (const k of ['far', 'mid', 'near', 'ground', 'rim', 'banner', 'fg']) o[k] = mixHex(A[k], B[k], t);
   o.haze = mixTriple(A.haze, B.haze, t);
@@ -2204,7 +2375,7 @@ function skyTarget() {
 // ---------- transforms & primitives ----------
 let shX = 0, shY = 0;
 function curAct() {
-  if (state === 'title') return skyCache && skyKey === 'title' + shade ? skyCache : (skyKey = 'title' + shade, skyCache = blendAct(0.07, ACTS[1], 0, ACTS[1], ACTS[5]));
+  if (state === 'title') return skyCache && skyKey === 'title' + shade ? skyCache : (skyKey = 'title' + shade, skyCache = blendAct(0.07, ACTS[1], 0, ACTS[1], ACTS[6]));
   const key = zi + '|' + skyPos.toFixed(3) + '|' + dawnExtra.toFixed(2) + '|' + shade;
   if (key !== skyKey) { skyKey = key; skyCache = blendAct(skyPos, ACTS[ZONES[zi].act], dawnExtra); }
   return skyCache;
@@ -2529,7 +2700,7 @@ function drawWorld(A) {
   ctx.globalCompositeOperation = 'lighter';
   for (const t of torches) {
     if (t < x0 - 50 || t > x1 + 50) continue;
-    const cool = ZONES[Math.floor(t / ZW)].act === 5, c = cool ? '110,180,255' : '255,150,70';
+    const cool = ZONES[Math.floor(t / ZW)].act === 6, c = cool ? '110,180,255' : '255,150,70';
     const ln = torchLean[t] ? Math.abs(torchLean[t].x) : 0;
     const fl = (1 + Math.sin(tick * 0.31 + t) * 0.07 + Math.sin(tick * 0.77 + t * 2) * 0.05) * (1 - Math.min(0.3, ln * 0.1));
     glowAt(t, 122, 50 * fl, c, 0.3);
@@ -2615,7 +2786,7 @@ function drawWorld(A) {
   // torches
   for (const t of torches) {
     if (t < x0 - 6 || t > x1 + 6) continue;
-    const cool = ZONES[Math.floor(t / ZW)].act === 5, TA = actAt(t);
+    const cool = ZONES[Math.floor(t / ZW)].act === 6, TA = actAt(t);
     ctx.fillStyle = '#141016'; ctx.fillRect(t - 0.35, 125, 0.7, 25);
     ctx.beginPath(); ctx.moveTo(t - 2, 123.2); ctx.lineTo(t + 2, 123.2); ctx.lineTo(t + 1.1, 125.6); ctx.lineTo(t - 1.1, 125.6); ctx.closePath(); ctx.fill();
     ctx.fillStyle = rgba(TA.rim, 0.4); ctx.fillRect(t - 2, 123.2, 4, 0.25);
@@ -2684,7 +2855,7 @@ function drawReflections() {
     ctx.globalCompositeOperation = 'lighter';
     for (const t of torches) {
       if (t < s.x || t > s.x + s.w || y !== GROUND) continue;
-      const cool = ZONES[Math.floor(t / ZW)].act === 5, c = cool ? '110,180,255' : '255,160,80', lean = torchLean[t] ? torchLean[t].x : 0;
+      const cool = ZONES[Math.floor(t / ZW)].act === 6, c = cool ? '110,180,255' : '255,160,80', lean = torchLean[t] ? torchLean[t].x : 0;
       for (let i = 0; i < 9; i++) { // a broken, wavering streak of firelight
         const wob = Math.sin(tick * 0.11 + i * 1.3 + t) * (0.25 + i * 0.13) + lean * 0.3;
         ctx.save(); ctx.translate(t + wob, y + 1 + i * 1.5); ctx.scale(1, 0.3); glowAt(0, 0, 3.4 - i * 0.24, c, 0.5 - i * 0.05); ctx.restore();
@@ -2822,6 +2993,8 @@ const LOOKS = {
   hammer:  { body: '#3b2a1e', back: '#261a12', helm: '#5a4a3c', eye: '#ff7a2a', cape: '#5a2408', chains: true, broad: 1.4 },
   tongs:   { body: '#2c2824', back: '#1c1916', hood: true, mask: '#d8c8a8', eye: '#ffd08a', sash: '#ffd08a', coat: true },
   gaoler:  { body: '#33271f', back: '#211913', helm: '#4e4640', eye: '#ff7a2a', cape: '#3c1d10', chains: true, broad: 1.35 },
+  bulwark: { body: '#2a2440', back: '#1a1630', helm: '#b8a8d8', eye: '#c9a8ff', broad: 1.25, sash: '#c9a8ff' },
+  astronomer: { body: '#1a1430', back: '#100c20', coat: true, hat: '#120e20', mask: '#efe6ff', eye: '#d0b0ff', cape: '#34205e', sash: '#d0b0ff' },
   warden:  { body: '#17141d', back: '#0e0c12', crown: '#ffd54a', eye: '#ffd54a', cape: '#5c1218', coat: true },
   twinblade: { body: '#1e2a22', back: '#131b16', coat: true, hat: '#121a14', feather: '#c8ff6a', eye: '#c8ff6a', sash: '#c8ff6a' },
   gardener: { body: '#16221a', back: '#0e1610', hood: true, robe: true, mask: '#e6f0d0', eye: '#e8ff8a', cape: '#2a4a20', sash: '#e8ff8a' },
@@ -2839,7 +3012,7 @@ function lightFor(f) {
   let best = null, bd = 60;
   for (const t of torches) { const d = Math.abs(t - f.x); if (d < bd) { bd = d; best = t; } }
   if (best !== null) {
-    const cool = ZONES[clamp(Math.floor(best / ZW), 0, ZONES.length - 1)].act === 5;
+    const cool = ZONES[clamp(Math.floor(best / ZW), 0, ZONES.length - 1)].act === 6;
     const dx = best - f.x, dy = 123 - (f.y - 10), L = Math.hypot(dx, dy) || 1;
     return { x: dx / L, y: dy / L, col: cool ? '#9fd4ff' : '#ffc080', k: 1 - bd / 60 };
   }
@@ -3330,6 +3503,15 @@ function drawFighter(f) {
     const bx = f.x + (i - 1) * 2.4, by = f.y - f.h - (f.T && f.T.elite ? 10 : 6.5);
     ctx.fillStyle = i < f.bruise ? (f.bruise === 2 ? '#ff5a4a' : '#ffb04a') : 'rgba(255,255,255,0.22)'; circle(bx, by, 0.8);
   }
+  if (f.T && f.T.shield && !f.shieldOff) {      // the shield: square to you while he stands ready, swung aside the moment he commits
+    const up = shieldUp(f, f.x + f.facing), d = R.d, jolt = (f.shieldT || 0) / 8, sx = R.sh[0] + d * (up ? 4.8 - jolt : -0.4), sy = R.sh[1] + (up ? 4.4 : 5.4);
+    ctx.fillStyle = silh ? '#04050a' : shade ? SHADE_BODY : '#3a3058';
+    ctx.beginPath(); ctx.ellipse(sx, sy, up ? 1.9 : 2.8, up ? 6.4 : 5, d * (up ? 0.1 : -0.55), 0, Math.PI * 2); ctx.fill();
+    if (!silh) {
+      ctx.strokeStyle = rgba('#d8c8ff', up ? 0.95 : 0.4); ctx.lineWidth = up ? 0.36 : 0.24; ctx.stroke();
+      if (up) { ctx.globalCompositeOperation = 'lighter'; glowAt(sx + d * 0.6, sy, 5 + jolt * 3, '200,170,255', 0.28 + jolt * 0.5); ctx.globalCompositeOperation = 'source-over'; }
+    }
+  }
   if (f.stun > 0) stars(R.head[0], R.head[1] - 2.6, f.anim);
   if (f.flash > 0) { ctx.globalCompositeOperation = 'lighter'; glowAt(f.x, f.y - 9, 10, '255,255,255', 0.5 * f.flash / 8); ctx.globalCompositeOperation = 'source-over'; }
   ctx.globalAlpha = 1;
@@ -3417,20 +3599,36 @@ function drawSwords() {
     gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(255,255,255,0.45)');
     ctx.strokeStyle = gr; ctx.lineWidth = 0.6; line(p.x - d * 18, p.y, p.x, p.y);
     ctx.globalCompositeOperation = 'source-over';
+    if (p.tall) {      // razor wind: a crescent as tall as a man
+      ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+      for (const [w, al] of [[2.4, 0.2], [0.8, 0.9]]) { ctx.strokeStyle = `rgba(200,235,255,${al})`; ctx.lineWidth = w; ctx.beginPath(); if (d > 0) ctx.arc(p.x - 9, p.y, 11, -0.95, 0.95); else ctx.arc(p.x + 9, p.y, 11, Math.PI - 0.95, Math.PI + 0.95); ctx.stroke(); }
+      glowAt(p.x, p.y, 9, '150,220,255', 0.35); ctx.globalCompositeOperation = 'source-over'; continue;
+    }
     if (p.echo) { ctx.globalCompositeOperation = 'lighter'; glowAt(p.x, p.y, 5, '150,220,255', 0.5); ctx.globalAlpha = 0.6; }
     drawBlade(null, p.x - d * 5.5, p.y, p.x + d * 6, p.y);
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
   }
   for (const s of swords) if (s.home && !s.onGround) { ctx.globalCompositeOperation = 'lighter'; glowAt(s.x, s.y, 6, '190,230,255', 0.5); ctx.globalCompositeOperation = 'source-over'; }
   // lightning called by the build: a jagged stroke from the sky to its mark
+  for (const s of starfalls) {      // where a star is about to land: a ring on the floor that closes as it falls
+    const k = 1 - s.t / s.t0, gy = s.gy;
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.strokeStyle = `rgba(220,195,255,${(0.1 + 0.45 * k).toFixed(3)})`; ctx.lineWidth = 0.25 + k * 0.9; line(s.x, -4, s.x, gy);
+    ctx.lineWidth = 0.5; ctx.strokeStyle = `rgba(238,220,255,${(0.4 + 0.6 * k).toFixed(3)})`;
+    ctx.beginPath(); ctx.ellipse(s.x, gy, 7.5, 1.6, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(s.x, gy, 7.5 * (1 - k) + 0.3, 1.6 * (1 - k) + 0.1, 0, 0, Math.PI * 2); ctx.stroke();
+    glowAt(s.x, gy - 1, 10, '200,170,255', 0.25 + 0.5 * k + (s.t < 10 ? 0.25 : 0));
+    const fy = -10 + (gy + 10) * k * k; glowAt(s.x, fy, 5, '240,225,255', 0.9); ctx.fillStyle = '#ffffff'; circle(s.x, fy, 0.7);
+    ctx.globalCompositeOperation = 'source-over';
+  }
   for (const b of boltFx) {
-    const a = 1 - b.t / 14; ctx.globalCompositeOperation = 'lighter';
+    const a = 1 - b.t / 14, bc = b.star ? '232,208,255' : '215,235,255', jag = b.star ? 3 : 16; ctx.globalCompositeOperation = 'lighter';
     for (const [w, al] of [[2.2, 0.25], [0.7, 0.95]]) {
-      ctx.strokeStyle = `rgba(215,235,255,${(al * a).toFixed(3)})`; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(b.x + (hash(b.seed) - 0.5) * 30, -4);
-      for (let i = 1; i <= 7; i++) ctx.lineTo(b.x + (i === 7 ? 0 : (hash(b.seed + i * 3.1) - 0.5) * 16 * (1 - i / 8)), -4 + (b.y + 10) * i / 7);
+      ctx.strokeStyle = `rgba(${bc},${(al * a).toFixed(3)})`; ctx.lineWidth = w * (b.star ? 1.5 : 1); ctx.beginPath(); ctx.moveTo(b.x + (b.star ? 0 : (hash(b.seed) - 0.5) * 30), -4);
+      for (let i = 1; i <= 7; i++) ctx.lineTo(b.x + (i === 7 ? 0 : (hash(b.seed + i * 3.1) - 0.5) * jag * (1 - i / 8)), -4 + (b.y + 10) * i / 7);
       ctx.stroke();
     }
-    glowAt(b.x, b.y + 6, 22, '200,228,255', 0.7 * a); ctx.globalCompositeOperation = 'source-over';
+    glowAt(b.x, b.y + 6, 22, b.star ? '215,185,255' : '200,228,255', 0.7 * a); ctx.globalCompositeOperation = 'source-over';
   }
 }
 function drawParticles() {
@@ -3574,12 +3772,21 @@ function drawWeather() {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   const wth = state === 'title' ? 'rain' : ZONES[zi].weather;
   ctx.lineCap = 'round';
+  if (wth === 'stars') {      // a shooting star every few seconds
+    const n = Math.floor(tick / 230), ph = (tick % 230) / 26;
+    if (ph < 1) {
+      const x0 = (0.15 + 0.7 * hash(n * 3.3)) * RW, y0 = (0.05 + 0.3 * hash(n * 7.1)) * RH, dx = (hash(n * 1.7) < 0.5 ? -1 : 1) * 620, dy = 230, hx = x0 + dx * ph, hy = y0 + dy * ph, a = Math.sin(ph * Math.PI);
+      const g = ctx.createLinearGradient(hx - dx * 0.22, hy - dy * 0.22, hx, hy); g.addColorStop(0, 'rgba(230,210,255,0)'); g.addColorStop(1, `rgba(245,235,255,${(0.9 * a).toFixed(3)})`);
+      ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = g; ctx.lineWidth = 3; line(hx - dx * 0.22, hy - dy * 0.22, hx, hy); ctx.globalCompositeOperation = 'source-over';
+    }
+  }
   for (const w of weatherP) {
     const x = w.x * K, y = w.y * K;
     if (wth === 'rain') { ctx.strokeStyle = `rgba(175,200,240,${(0.1 + w.s * 0.12).toFixed(3)})`; ctx.lineWidth = w.s * 1.3; line(x, y, x - 5 * w.s, y + 22 * w.s); }
     else if (wth === 'ash') { const big = w.s > 1.25; ctx.fillStyle = `rgba(205,195,205,${big ? 0.16 : 0.5})`; circle(x, y, big ? 7 * w.s : 1.4 * w.s); }
     else if (wth === 'snow') { const big = w.s > 1.25; ctx.fillStyle = `rgba(240,246,255,${big ? 0.22 : 0.88})`; circle(x, y, big ? 6 * w.s : 1.7 * w.s); }
     else if (wth === 'fireflies') { const pulse = 0.5 + 0.5 * Math.sin(tick * 0.06 + w.p * 3); if (pulse > 0.15) { ctx.globalCompositeOperation = 'lighter'; glowAt(x, y, 4.5 * w.s, '210,255,140', 0.32 * pulse); ctx.fillStyle = `rgba(240,255,200,${(0.9 * pulse).toFixed(3)})`; circle(x, y, 0.9 * w.s); ctx.globalCompositeOperation = 'source-over'; } }
+    else if (wth === 'stars') { const tw = 0.5 + 0.5 * Math.sin(tick * 0.05 + w.p * 4); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = `rgba(200,170,255,${(0.1 * tw).toFixed(3)})`; circle(x, y, 6 * w.s); ctx.fillStyle = `rgba(240,228,255,${(0.25 + 0.6 * tw).toFixed(3)})`; circle(x, y, 1.3 * w.s); ctx.globalCompositeOperation = 'source-over'; }
     else if (wth === 'petals') { ctx.save(); ctx.translate(x, y); ctx.rotate(tick * 0.03 + w.p); ctx.fillStyle = w.p > 3 ? 'rgba(255,190,205,0.85)' : 'rgba(255,240,200,0.85)'; ctx.beginPath(); ctx.ellipse(0, 0, 3.4 * w.s, 1.4 * w.s, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
     else {
       const tw = 0.5 + 0.5 * Math.sin(tick * 0.1 + w.p * 5);
@@ -3697,7 +3904,7 @@ function drawHUD() {
       drawRelicRow(18, 56, hs - 4, hs);
       text(relicOrder.length ? 'TAB: BUILD' : '', 22 + relicOrder.length * hs, 69, 10, 'rgba(255,255,255,0.4)');
       const marks = [];
-      if (wardLeft > 0 && rel('ward')) marks.push(['WARD ' + wardLeft, '#ffe39a']);
+      if (wardLeft > 0) marks.push(['WARD ' + wardLeft, '#ffe39a']);
       if (rel('phoenix') > phoenixUsed) marks.push(['PHOENIX ' + (rel('phoenix') - phoenixUsed), '#ffb040']);
       if (momK && rel('momentum')) marks.push(['MOMENTUM ' + momK, '#ffe9c0']);
       if (reapT > 0) marks.push(['J: REAP', '#e07ac0']);
@@ -3753,6 +3960,13 @@ function drawHUD() {
   if (player.dead) {
     ctx.fillStyle = 'rgba(20,0,10,0.35)'; ctx.fillRect(0, 0, CW, CH);
     text('STRUCK DOWN', CW / 2, CH / 2, 44, '#ff6a7a', 'center', 1, SERIF);
+  }
+  if (herald.length && !offer && !player.dead) {
+    const h = herald[0], a = Math.max(0, Math.min(1, h.t / 30, (h.T - h.t) / 12)), w = 660;
+    ctx.globalAlpha = a * 0.62; ctx.fillStyle = '#07030e'; ctx.fillRect(CW / 2 - w / 2, 246, w, 82); ctx.globalAlpha = a; ctx.fillStyle = h.col; ctx.fillRect(CW / 2 - w / 2, 246, w, 2); ctx.fillRect(CW / 2 - w / 2, 326, w, 2); ctx.globalAlpha = 1;
+    text(h.title, CW / 2, 266, 12, h.col, 'center', a);
+    text(h.name, CW / 2, 296, 28, '#ffffff', 'center', a, SERIF);
+    text(h.sub, CW / 2, 317, 13, '#e6dccb', 'center', a, SERIF);
   }
   if (offer) drawPick();
   else if (keys.build && buildsOn && !practice && state === 'play') drawBuild();
@@ -3906,54 +4120,100 @@ function drawRelicIcon(id, x, y, size, n = 1, alpha = 1) {     // x, y: top-left
   ctx.save(); ctx.globalAlpha = alpha;
   ctx.fillStyle = 'rgba(12,8,22,0.86)'; ctx.fillRect(x, y, size, size);
   ctx.strokeStyle = col; ctx.lineWidth = Math.max(1, size / 22); ctx.strokeRect(x + 0.5, y + 0.5, size - 1, size - 1);
+  const sc = SCHOOL_OF[id]; if (sc && size >= 12) { const c = Math.max(4, size * 0.3); ctx.fillStyle = sc.col; ctx.beginPath(); ctx.moveTo(x + 1, y + 1); ctx.lineTo(x + 1 + c, y + 1); ctx.lineTo(x + 1, y + 1 + c); ctx.closePath(); ctx.fill(); }
   ctx.translate(x + size / 2, y + size / 2); ctx.scale(size * 0.36, size * 0.36);
   ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 0.15; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   relicGlyph(id);
   ctx.restore();
   if (n > 1) { const fs = Math.max(9, Math.round(size * 0.5)); text('x' + n, x + size + 1, y + size + 1, fs, '#000000', 'right', alpha); text('x' + n, x + size, y + size, fs, '#ffffff', 'right', alpha); }
 }
-const PICK = { w: 250, h: 286, gap: 26, y: 150 };
+const PICK = { w: 250, h: 312, gap: 26, y: 128 };
 function pickRect(i) { const x0 = (W * S - (PICK.w * 3 + PICK.gap * 2)) / 2; return { x: x0 + i * (PICK.w + PICK.gap), y: PICK.y, w: PICK.w, h: PICK.h }; }
+const pips = (n, goal) => '◆'.repeat(Math.min(n, goal)) + '◇'.repeat(Math.max(0, goal - n));
+// what taking this relic would do for the build: its school's count, a perk it would wake, a fusion it would ignite or could one day
+function synergyOf(id) {
+  const have = relics[id] || 0, sc = SCHOOL_OF[id], o = { sc };
+  if (sc) { o.n = schoolN(sc.id) + (have ? 0 : 1); o.goal = o.n > SCHOOL_AT[0] ? SCHOOL_AT[1] : SCHOOL_AT[0]; o.wakes = !have && (o.n === SCHOOL_AT[0] ? 1 : o.n === SCHOOL_AT[1] ? 2 : 0); }
+  const fz = fusionsOf(id), other = f => f.a === id ? f.b : f.a;
+  o.lit = have ? null : fz.find(f => relics[other(f)]) || null;
+  o.pair = o.lit || fz.find(f => !fuse(f.id)) || null;
+  if (o.pair) o.partner = RELIC[other(o.pair)];
+  return o;
+}
 function drawPick() {
   const CW = W * S, CH = H * S, a = Math.min(1, pickT / 14);
   ctx.fillStyle = `rgba(6,3,12,${(0.9 * a).toFixed(3)})`; ctx.fillRect(0, 0, CW, CH);
   const boss = zoneBoss();
-  text(boss ? 'A LEGEND FALLS: CLAIM A RELIC' : 'CHOOSE A RELIC', CW / 2, 96, 36, boss ? '#ffc84a' : '#ffe9c0', 'center', a, SERIF);
-  text('one for every landing you clear  ·  take the same relic again and it grows stronger', CW / 2, 124, 13, '#c9a8d8', 'center', a);
+  text(boss ? 'A LEGEND FALLS: CLAIM A RELIC' : 'CHOOSE A RELIC', CW / 2, 80, 36, boss ? '#ffc84a' : '#ffe9c0', 'center', a, SERIF);
+  text('three relics of one school awaken it  ·  some pairs fuse into something new  ·  the same relic again grows stronger', CW / 2, 106, 12, '#c9a8d8', 'center', a);
   offer.forEach((id, i) => {
-    const r = RELIC[id], q = pickRect(i), sel = i === pickSel, col = TIER_COL[r.tier], have = relics[id] || 0;
+    const r = RELIC[id], q = pickRect(i), sel = i === pickSel, col = TIER_COL[r.tier], have = relics[id] || 0, cx = q.x + q.w / 2, sy = synergyOf(id);
     const rise = (1 - Math.min(1, Math.max(0, (pickT - i * 4) / 12))) * 30, y = q.y + rise - (sel ? 8 : 0), al = a * Math.min(1, Math.max(0, (pickT - i * 4) / 10));
     ctx.globalAlpha = al;
     if (sel) { ctx.fillStyle = col; ctx.globalAlpha = al * (0.2 + 0.06 * Math.sin(tick * 0.12)); ctx.fillRect(q.x - 7, y - 7, q.w + 14, q.h + 14); ctx.globalAlpha = al; }
     const g = ctx.createLinearGradient(0, y, 0, y + q.h); g.addColorStop(0, '#1d1630'); g.addColorStop(1, '#0c0916');
     ctx.fillStyle = g; ctx.fillRect(q.x, y, q.w, q.h);
+    if (sy.lit) { ctx.strokeStyle = FUSE_COL; ctx.lineWidth = 2; ctx.globalAlpha = al * (0.55 + 0.35 * Math.sin(tick * 0.14)); ctx.strokeRect(q.x - 3.5, y - 3.5, q.w + 7, q.h + 7); ctx.globalAlpha = al; }
     ctx.strokeStyle = sel ? col : 'rgba(255,255,255,0.22)'; ctx.lineWidth = sel ? 2.5 : 1; ctx.strokeRect(q.x + 0.5, y + 0.5, q.w - 1, q.h - 1);
     ctx.globalAlpha = 1;
     text(String(i + 1), q.x + 14, y + 26, 16, 'rgba(255,255,255,0.55)', 'left', al);
-    drawRelicIcon(id, q.x + q.w / 2 - 34, y + 26, 68, 1, al);
-    text(TIER_NAME[r.tier], q.x + q.w / 2, y + 120, 12, col, 'center', al);
-    text(r.name, q.x + q.w / 2, y + 150, 23, '#ffffff', 'center', al, SERIF);
-    wrap(r.desc(have + 1), q.w - 36, 15, SERIF).forEach((l, k) => text(l, q.x + q.w / 2, y + 182 + k * 21, 15, '#e6dccb', 'center', al, SERIF));
-    text(have ? `YOU HAVE ${have}  ->  ${have + 1}` : 'NEW', q.x + q.w / 2, y + q.h - 16, 12, have ? '#9fe8ff' : 'rgba(255,255,255,0.45)', 'center', al);
+    drawRelicIcon(id, cx - 32, y + 20, 64, 1, al);
+    text(TIER_NAME[r.tier], cx, y + 106, 12, col, 'center', al);
+    text(r.name, cx, y + 134, 23, '#ffffff', 'center', al, SERIF);
+    wrap(r.desc(have + 1), q.w - 32, 14, SERIF).forEach((l, k) => text(l, cx, y + 160 + k * 18, 14, '#e6dccb', 'center', al, SERIF));
+    if (sy.sc) {
+      ctx.globalAlpha = al * 0.3; ctx.fillStyle = sy.sc.col; ctx.fillRect(q.x + 14, y + q.h - 76, q.w - 28, 1); ctx.globalAlpha = 1;
+      text(sy.sc.name + '  ' + pips(sy.n, sy.goal), cx, y + q.h - 58, 12, sy.sc.col, 'center', al);
+      if (sy.wakes) text((sy.wakes === 2 ? 'MASTERS  ' : 'AWAKENS  ') + sy.sc.perks[sy.wakes - 1][0], cx, y + q.h - 43, 11, '#ffffff', 'center', al * (0.75 + 0.25 * Math.sin(tick * 0.15)));
+    }
+    if (sy.lit) text('+ ' + sy.partner.name + ' = ' + sy.lit.name, cx, y + q.h - 28, 11, FUSE_COL, 'center', al);
+    else if (sy.pair) text('pairs with ' + sy.partner.name, cx, y + q.h - 28, 11, 'rgba(255,154,224,0.55)', 'center', al);
+    text(have ? `YOU HAVE ${have}  ->  ${have + 1}` : 'NEW', cx, y + q.h - 11, 11, have ? '#9fe8ff' : 'rgba(255,255,255,0.4)', 'center', al);
   });
-  if (pickT > 25) text('A / D  choose      ENTER or J  take      or press 1, 2, 3', CW / 2, 476, 14, '#ffe3b0', 'center', 0.9);
-  if (relicOrder.length) { text('YOUR BUILD', CW / 2, 502, 11, 'rgba(255,255,255,0.5)', 'center'); const ps = Math.min(24, Math.floor((CW - 80) / relicOrder.length)); drawRelicRow(CW / 2 - relicOrder.length * ps / 2, 508, ps - 4, ps); }
+  // the fine print for the card under your hand
+  const sy = synergyOf(offer[pickSel]);
+  if (sy.sc) { const lv = sy.n >= SCHOOL_AT[0] && !(sy.wakes === 1) ? 1 : 0, pk = sy.sc.perks[sy.wakes ? sy.wakes - 1 : lv]; text(`${sy.sc.name}  ·  ${SCHOOL_AT[sy.wakes ? sy.wakes - 1 : lv]} relics  ·  ${pk[0]}: ${pk[1]}`, CW / 2, 462, 12, sy.sc.col, 'center', 0.92 * a, SERIF); }
+  if (sy.pair) text(`${sy.pair.name}  (${RELIC[sy.pair.a].name} + ${RELIC[sy.pair.b].name}): ${sy.pair.desc}`, CW / 2, 480, 12, sy.lit ? FUSE_COL : 'rgba(255,154,224,0.7)', 'center', a, SERIF);
+  if (pickT > 25) text('A / D  choose      ENTER or J  take      or press 1, 2, 3', CW / 2, 500, 13, '#ffe3b0', 'center', 0.9);
+  if (relicOrder.length) { const ps = Math.min(22, Math.floor((CW - 80) / relicOrder.length)); drawRelicRow(CW / 2 - relicOrder.length * ps / 2, 510, ps - 4, ps); }
 }
-function pipStep() { return ZONES.length > 24 ? 13 : ZONES.length > 12 ? 17 : 22; }   // one pip a landing along the top, closer together the longer the climb
+function pipStep() { return ZONES.length > 32 ? 11 : ZONES.length > 24 ? 13 : ZONES.length > 12 ? 17 : 22; }   // one pip a landing along the top, closer together the longer the climb
 function drawRelicRow(x, y, size, step) { relicOrder.forEach((id, i) => drawRelicIcon(id, x + i * step, y, size, relics[id])); }
 function drawBuild() {
   const CW = W * S, CH = H * S;
-  ctx.fillStyle = 'rgba(6,3,12,0.88)'; ctx.fillRect(0, 0, CW, CH);
-  text('YOUR BUILD', CW / 2, 70, 34, '#ffe9c0', 'center', 1, SERIF);
+  ctx.fillStyle = 'rgba(6,3,12,0.9)'; ctx.fillRect(0, 0, CW, CH);
+  text('YOUR BUILD', CW / 2, 66, 26, '#ffe9c0', 'center', 1, SERIF);
   const k = threat();
-  text(k ? `THREAT ${k + 1}:  foes react ${Math.round((1 - Math.max(0.6, 1 - 0.022 * k)) * 100)}% sooner, move ${Math.round(1.2 * k)}% faster` + (k >= 3 ? `, ${Math.round(Math.min(0.45, 0.06 * (k - 2)) * 100)}% are elites` : '') + (extraFoes() ? `, ${extraFoes()} more per landing` : '') : 'THREAT 1:  the foes have not yet begun to harden', CW / 2, 96, 13, '#ff9a8a', 'center');
+  text(k ? `THREAT ${k + 1}:  foes react ${Math.round((1 - Math.max(0.6, 1 - 0.022 * k)) * 100)}% sooner, move ${Math.round(1.2 * k)}% faster` + (k >= 3 ? `, ${Math.round(Math.min(0.45, 0.06 * (k - 2)) * 100)}% are elites` : '') + (extraFoes() ? `, ${extraFoes()} more per landing` : '') : 'THREAT 1:  the foes have not yet begun to harden', CW / 2, 81, 12, '#ff9a8a', 'center');
+  // the seven schools: three relics of one awaken it, five master it
+  const bw = (CW - 60) / SCHOOLS.length;
+  SCHOOLS.forEach((sc, i) => {
+    const n = schoolN(sc.id), lv = school(sc.id), x = 30 + i * bw;
+    ctx.fillStyle = 'rgba(14,10,26,0.9)'; ctx.fillRect(x + 3, 88, bw - 6, 46);
+    ctx.strokeStyle = lv ? sc.col : 'rgba(255,255,255,0.16)'; ctx.lineWidth = lv === 2 ? 2 : 1; ctx.strokeRect(x + 3.5, 88.5, bw - 7, 45);
+    text(sc.name, x + bw / 2, 103, 12, n ? sc.col : 'rgba(255,255,255,0.38)', 'center');
+    text(pips(n, SCHOOL_AT[1]), x + bw / 2, 116, 10, n ? sc.col : 'rgba(255,255,255,0.3)', 'center');
+    text(lv ? sc.perks[lv - 1][0] : n ? `${SCHOOL_AT[0] - n} more to awaken` : '', x + bw / 2, 128, 9, lv ? '#ffffff' : 'rgba(255,255,255,0.45)', 'center');
+  });
   if (!relicOrder.length) { text('Nothing yet. Clear a landing and choose your first relic.', CW / 2, 250, 18, '#e6dccb', 'center', 1, SERIF); return; }
-  const per = Math.ceil(relicOrder.length / 2), rowH = Math.min(50, 392 / Math.max(per, 1));
-  relicOrder.forEach((id, i) => {
-    const col = i < per ? 0 : 1, row = i < per ? i : i - per, x = 60 + col * 430, y = 122 + row * rowH, r = RELIC[id];
-    drawRelicIcon(id, x, y, 34, relics[id]);
-    text(r.name, x + 48, y + 14, 16, TIER_COL[r.tier], 'left', 1, SERIF);
-    wrap(r.desc(relics[id]), 360, 12, SERIF).slice(0, rowH < 44 ? 1 : 2).forEach((l, q) => text(l, x + 48, y + 30 + q * 13, 12, '#d8cfc0', 'left', 1, SERIF));
+  // everything the build does: perks awakened and fusions ignited first, then the relics themselves
+  const list = [];
+  for (const sc of SCHOOLS) for (let l = 0; l < school(sc.id); l++) list.push({ name: sc.perks[l][0], desc: sc.perks[l][1], col: sc.col });
+  for (const f of FUSIONS) if (fuse(f.id)) list.push({ name: f.name, desc: f.desc, col: FUSE_COL, fusion: true });
+  for (const id of relicOrder) list.push({ id, name: RELIC[id].name, desc: RELIC[id].desc(relics[id]), col: TIER_COL[RELIC[id].tier] });
+  const per = Math.ceil(list.length / 2), rowH = Math.min(46, 384 / Math.max(per, 1)), ic = Math.max(10, Math.min(32, rowH - 5));
+  list.forEach((it, i) => {
+    const col = i < per ? 0 : 1, row = i < per ? i : i - per, x = 40 + col * 450, y = 146 + row * rowH;
+    if (it.id) drawRelicIcon(it.id, x, y, ic, relics[it.id]);
+    else { ctx.fillStyle = it.col; ctx.beginPath(); ctx.moveTo(x + ic / 2, y + 1); ctx.lineTo(x + ic - 1, y + ic / 2); ctx.lineTo(x + ic / 2, y + ic - 1); ctx.lineTo(x + 1, y + ic / 2); ctx.closePath(); ctx.fill(); if (it.fusion) { ctx.fillStyle = '#0c0916'; ctx.fillRect(x + ic / 2 - ic * 0.12, y + ic * 0.3, ic * 0.24, ic * 0.4); } }
+    if (rowH >= 30) {
+      text(it.name, x + ic + 12, y + 13, 15, it.col, 'left', 1, SERIF);
+      wrap(it.desc, 380, 12, SERIF).slice(0, rowH < 42 ? 1 : 2).forEach((l, q) => text(l, x + ic + 12, y + 28 + q * 13, 12, '#d8cfc0', 'left', 1, SERIF));
+    } else {      // a long build: one line each
+      const fs = Math.max(9, Math.min(13, rowH - 3)), room = Math.floor((430 - ic - 150) / (fs * 0.5));
+      text(it.name, x + ic + 8, y + ic * 0.5 + fs * 0.36, fs, it.col, 'left', 1, SERIF);
+      text(it.desc.length > room ? it.desc.slice(0, room - 1) + '…' : it.desc, x + ic + 150, y + ic * 0.5 + fs * 0.36, fs - 1, '#b8b0a4', 'left', 1, SERIF);
+    }
   });
 }
 

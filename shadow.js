@@ -34,13 +34,15 @@ const PAL = [
     hi: '#f2f8ff', mid: '#c0d8f4', lo: '#7090c0', disc: ['#ffffff', '#f2f6ff', '#d8e4f6', '#aac2e2'], lx: 1250, ly: 440, lr: 112, rays: 0.7, deck: '#0c1428', fg: '#02040a' },
   { R: ['#020a08', '#04140f', '#082418', '#0f3622', '#1a4e2c', '#2e6a34', '#548a3c', '#8cae4e', '#d2d47a'], tint: '#1a3a24', glow: '#b8e070',
     hi: '#f4ffd0', mid: '#d0f08a', lo: '#78b04a', disc: ['#fffff0', '#f6ffd0', '#e0f4a0', '#b4d870'], lx: 1250, ly: 560, lr: 140, rays: 0.9, deck: '#10261c', fg: '#020604' },
+  { R: ['#04020c', '#0a0520', '#140a38', '#221252', '#361c72', '#50309a', '#7450be', '#a480dc', '#dcc4f6'], tint: '#22143e', glow: '#b490ee',
+    hi: '#f6ecff', mid: '#d0b4ff', lo: '#7a58c0', disc: ['#ffffff', '#f6f0ff', '#e0d2fa', '#b8a0e6'], lx: 1250, ly: 440, lr: 112, rays: 0.7, deck: '#160e2a', fg: '#04020a', astral: true },
   { R: ['#050105', '#0e0208', '#1c040c', '#320712', '#4e0a16', '#6e101a', '#94181e', '#bc2a24', '#e8503a'], tint: '#34060e', glow: '#e05038',
     hi: '#ffc8a8', mid: '#ff7a5a', lo: '#b02a2a', disc: ['#ffd8c0', '#ff9a78', '#e44a34', '#a81c1c'], lx: 1250, ly: 450, lr: 122, rays: 0.75, deck: '#200810', fg: '#050103' },
   { R: ['#1a2654', '#283670', '#424888', '#6a5a9a', '#9a6a9e', '#d0809a', '#f4a08c', '#ffc89a', '#ffeac0'], tint: '#4a3462', glow: '#ffc090',
     hi: '#fff6dc', mid: '#ffd0a0', lo: '#e8907a', disc: ['#ffffff', '#fffaf0', '#fff0c8', '#ffd8a0'], lx: 1250, ly: 640, lr: 150, rays: 1, deck: '#2a1c30', fg: '#0a0610' },
 ];
 // the darker acts were too murky to play in: lift each sky stop part way toward the next, brighter one
-[0.12, 0.38, 0.22, 0.3, 0.3, 0.36, 0].forEach((k, i) => { const R = PAL[i].R; PAL[i].R = R.map((c, j) => mixH(c, R[Math.min(8, j + 1)], k)); });
+[0.12, 0.38, 0.22, 0.3, 0.3, 0.26, 0.36, 0].forEach((k, i) => { const R = PAL[i].R; PAL[i].R = R.map((c, j) => mixH(c, R[Math.min(8, j + 1)], k)); });
 const SKY_O = [0, 0.16, 0.32, 0.45, 0.55, 0.62, 0.67, 0.71, 0.74];
 const TX = 1255;   // the bell tower stands in front of the light
 
@@ -114,6 +116,17 @@ function build(i) {
       const dg = c.createRadialGradient(P.lx - 20, P.ly - 30, 0, P.lx, P.ly, P.lr);
       dg.addColorStop(0, P.disc[0]); dg.addColorStop(0.6, P.disc[1]); dg.addColorStop(0.9, P.disc[2]); dg.addColorStop(1, P.disc[3]);
       c.fillStyle = dg; c.beginPath(); c.arc(P.lx, P.ly, P.lr, 0, Math.PI * 2); c.fill(); c.restore();
+    }
+  }
+  // ---- the observatory's sky: a field of stars and a slow aurora ----
+  if (P.astral) {
+    A.aurora = mk(1024, 320); A.starsTex = mk(1024, 320); const c = A.aurora.getContext('2d'), c2 = A.starsTex.getContext('2d'), n1 = noise1(91), n2 = noise1(57), rs = mulberry32(404);
+    for (let k = 0; k < 420; k++) { const c = c2; c.fillStyle = `rgba(255,${(232 + rs() * 22) | 0},255,${(0.3 + rs() * 0.65).toFixed(2)})`; c.beginPath(); c.arc(rs() * 1024, rs() * 300, 0.5 + rs() * 1.1, 0, 7); c.fill(); }
+    c.globalCompositeOperation = 'lighter';
+    for (let x = 0; x < 1024; x += 3) {
+      const u = x / 1024 * Math.PI * 2, d = 0.5 + 0.5 * Math.sin(u * 3 + 4 * fbm(n1, x / 120, 3)), top = 30 + 60 * (0.5 + 0.5 * Math.sin(u * 2 + 1.3)) + 30 * fbm(n2, x / 60, 2), L = 90 + 130 * d;
+      const g = c.createLinearGradient(0, top, 0, top + L); g.addColorStop(0, 'rgba(110,255,200,0)'); g.addColorStop(0.2, `rgba(110,255,200,${(0.3 * d).toFixed(3)})`); g.addColorStop(0.6, `rgba(150,130,255,${(0.18 * d).toFixed(3)})`); g.addColorStop(1, 'rgba(170,110,255,0)');
+      c.fillStyle = g; c.fillRect(x, top, 3, L);
     }
   }
   // ---- three cloud decks, lit from below ----
@@ -267,6 +280,11 @@ function backdrop(A) {
     ctx.globalAlpha = n ? w : 1;
     ctx.fillStyle = PAL[ai].R[0]; ctx.fillRect(0, 0, SW, OY);
     if (dbg.sky) ctx.drawImage(S.sky, 0, OY, SW, SH);
+    if (S.aurora && dbg.sky) {
+      const al = n ? w : 1; ctx.globalCompositeOperation = 'lighter';
+      ctx.globalAlpha = al * (0.8 + 0.2 * Math.sin(t * 0.9)); ctx.drawImage(S.starsTex, 0, OY, SW, 640);
+      ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = al;
+    }
     const ck = (tick / 3 | 0) + ':' + Math.round(camX * K);
     if (S.cloudK !== ck) { S.cloudK = ck;   // clouds crawl under a pixel per update, so 20 refreshes a second look identical
     const cx = S.cloudX || (S.cloudX = S.cloudC.getContext('2d'));
@@ -280,6 +298,12 @@ function backdrop(A) {
     cx.fillStyle = cg; cx.fillRect(0, 0, 960, 540); cx.globalCompositeOperation = 'source-over'; }
     ctx.globalAlpha = n ? w : 1;
     if (dbg.clouds) ctx.drawImage(S.cloudC, 0, OY, SW, SH);
+    if (S.aurora && dbg.sky) {      // the aurora hangs in front of the cloud decks
+      const al = n ? w : 1; ctx.globalCompositeOperation = 'lighter';
+      ctx.globalAlpha = al * (0.8 + 0.15 * Math.sin(t * 0.5)); ctx.drawImage(S.aurora, 0, OY - 20, SW, 640);
+      ctx.globalAlpha = al * 0.45; ctx.drawImage(S.aurora, Math.sin(t * 0.23) * 40 - 40, OY - 10, SW + 80, 660);
+      ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = al;
+    }
   });
   ctx.globalAlpha = 1;
   // the light shimmers

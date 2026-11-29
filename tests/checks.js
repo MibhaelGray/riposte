@@ -709,7 +709,7 @@ window.__results9 = null;
   newGame(zoneOf("The Falconer's Roost")); run(700); const B = curAct();
   ok('at the roost the pale moon sets as the green sun of the gardens rises', B.moons.length === 1 && B.moons[0].pale && B.suns.length === 1 && B.suns[0].a > 0.2 && B.suns[0].a < 0.6, B.moons.map(m => m.a.toFixed(2)).join('/') + ' sun ' + B.suns.map(m => m.a.toFixed(2)).join('/'));
   newGame(zoneOf("The Gardener's Rest")); run(700); const Gd = curAct();
-  ok("...and over the Gardener's Rest the sun sets as the blood moon rises", Gd.suns.length === 1 && Gd.moons.length === 1 && !Gd.moons[0].pale && Gd.moons[0].a > 0.2 && Gd.moons[0].a < 0.6, 'moon ' + Gd.moons.map(m => m.a.toFixed(2)).join('/'));
+  ok("...and over the Gardener's Rest the sun sets as the Observatory's pale moon rises", Gd.suns.length === 1 && Gd.moons.length === 1 && Gd.moons[0].pale && Gd.moons[0].a > 0.2 && Gd.moons[0].a < 0.6, 'moon ' + Gd.moons.map(m => m.a.toFixed(2)).join('/'));
   newGame(zoneOf('The Dais')); run(20); ok('the spire keeps its blood moon and ash', curAct().moons.length === 1 && !curAct().moons[0].pale && !curAct().snow && ZONES[zi].weather === 'ash');
   state = 'title'; skyKey = ''; const TA = curAct(); ok('the title storm is unchanged', TA.wet === true && !TA.snow && TA.moons.length === 1 && !TA.moons[0].pale); newGame(0);
   // reavers
@@ -898,7 +898,7 @@ window.__results10 = null;
   ok('one more comes at you, but never more at once', q10 === ZONES[10].enemies.length + 1 && zoneMax() === ZONES[10].max, 'queue ' + q10);
   newGame(3); ok('...but not yet on the lower landings', queue.length === ZONES[3].enemies.length && zoneMax() === ZONES[3].max);
   const wz = ZONES.findIndex(z => z.enemies.includes('warden')); newGame(wz); const qw = queue.length; until(() => enemies.length);
-  ok('bosses stand alone and grow tougher', qw === 1 && enemies[0].T.boss && enemies[0].hp === TYPES.warden.hp + Math.floor(wz / 10), 'hp ' + enemies[0].hp);
+  ok('bosses stand alone and grow tougher', qw === 1 && enemies[0].T.boss && enemies[0].hp === TYPES.warden.hp + Math.min(2, Math.floor(wz / 10)), 'hp ' + enemies[0].hp);
   newGame(12); let el = 0, lowEl = 0; for (let i = 0; i < 300; i++) { zi = 12; const x = makeFighter(0, GROUND, 'enemy', 'squire'); scaleFoe(x); if (x.T.elite) { el++; if (x.hp !== 2) el = -999; } zi = 2; const y = makeFighter(0, GROUND, 'enemy', 'squire'); scaleFoe(y); if (y.T.elite) lowEl++; }
   ok('elites appear high on the climb and never at the bottom', el > 75 && el < 195 && lowEl === 0, el + '/300 at landing 13');
   newGame(12); queue = []; enemies = []; lastPickZone = 99; run(3); let x = null; while (!x || !x.T.elite) { x = makeFighter(player.x + 40, GROUND, 'enemy', 'squire'); scaleFoe(x); } x.onGround = true; enemies = [x];
@@ -919,17 +919,22 @@ window.__results10 = null;
   give({ boots: 2 }); newGame(0); ok('a new run starts with nothing', Object.keys(relics).length === 0 && relicOrder.length === 0 && !offer && lastPickZone === -1);
 
   // ---------- a whole run ----------
-  newGame(0); let picks = 0, guard = 0; const tiers = [], zonesSeen = new Set();
+  newGame(0); let picks = 0, guard = 0, hopGap = false; const tiers = [], zonesSeen = new Set();
   while (state === 'play' && guard++ < 140000) {
     if (offer) { if (pickT > 26) { tiers.push((zoneBoss() ? 'B' : '') + offer.map(id => RELIC[id].tier).join('')); pressed.start = true; picks++; } step(); clearP(); continue; }
     zonesSeen.add(zi); player.invuln = 9999; calm();
     for (const q of enemies) if (!q.dead && q.anim > 20) { q.hp = 1; q.invuln = 0; kill(q, 1); }
-    keys.right = cleared; if (cleared && player.onGround && (player.hitWall || !groundBelow(player.x + 7, player.y))) pressed.jump = true;
+    // walk right once the landing is clear: hop walls and gaps, and when a fast build sails off a step toward a pit, brake in the air and land first
+    if (player.onGround) hopGap = false;
+    const edge = cleared && player.onGround && !groundBelow(player.x + 7, player.y);
+    if (cleared && player.onGround && (player.hitWall || edge)) { pressed.jump = true; hopGap = edge; }
+    const brake = cleared && !player.onGround && !hopGap && groundBelow(player.x, player.y) && !groundBelow(player.x + 12, player.y);
+    keys.right = cleared && !brake; keys.left = brake;
     step(); clearP();
   }
-  keys.right = false; const total = Object.values(relics).reduce((s, v) => s + v, 0);
+  keys.right = keys.left = false; const total = Object.values(relics).reduce((s, v) => s + v, 0);
   ok('a whole run: every landing cleared, a relic chosen after each, the bell rung', state === 'win' && zonesSeen.size === ZONES.length && picks === ZONES.length - 1 && total === ZONES.length - 1, 'state ' + state + ', landing ' + (zi + 1) + ', picks ' + picks + ', relics ' + total + ', frames ' + guard);
-  ok('...with legendaries from every boss landing', tiers.filter(t => t === 'B222').length === ZONES.filter((z, i) => zoneBoss(i)).length && tiers.filter(t => t[0] === 'B').length === 5, tiers.join(' '));
+  ok('...with legendaries from every boss landing', tiers.filter(t => t === 'B222').length === ZONES.filter((z, i) => zoneBoss(i)).length && tiers.filter(t => t[0] === 'B').length === 6, tiers.join(' '));
   err = ''; try { render(); } catch (q) { err = q.message; } ok('...and the build shown at the bell', !err && relicOrder.length > 0, err);
 
   window.aiInput = origAI; keys.build = false; newGame(0); state = 'title'; localStorage.removeItem('riposte.wardrobe');
@@ -954,9 +959,9 @@ window.__results11 = null;
   const zoneOf = name => ZONES.findIndex(z => z.name === name);
   const NEW = ['The Tilt Yard', 'The Drowned Choir', 'The Bellows Room', 'The Casting Floor', 'The Chain Gallery', "The Founders' Anvil", 'The Throne Gallery'];
 
-  ok('the climb is now thirty-one landings', ZONES.length === 31 && ZONES[30].name === 'The Bell' && BELL_X === 30 * ZW + 240 && SKY_POS.length === 31);
+  ok('the climb is now thirty-eight landings', ZONES.length === 38 && ZONES[37].name === 'The Bell' && BELL_X === 37 * ZW + 240 && SKY_POS.length === 38);
   ok('all seven new landings exist', NEW.every(n => zoneOf(n) >= 0), NEW.filter(n => zoneOf(n) < 0).join(','));
-  ok('seven acts: gate, hall, foundry, frozen night, gardens, spire, bell', ZONES.map(z => z.act).join('') === '0000011111222223333344444555556' && ACTS.length === 7);
+  ok('eight acts: gate, hall, foundry, frozen night, gardens, observatory, spire, bell', ZONES.map(z => z.act).join('') === '00000111112222233333444445555555666667' && ACTS.length === 8);
   ok('every act opens with a title card', ZONES.every((z, i) => !!z.title === (i === 0 || z.act !== ZONES[i - 1].act)));
   ok('every foe on the list is a real type with a look', ZONES.every(z => z.enemies.every(t => TYPES[t] && LOOKS[t])));
 
@@ -1322,11 +1327,11 @@ window.__results16 = null;
   let err;
 
   ok('all seven new landings exist, in climbing order', NEW.every(n => zoneOf(n) >= 0) && zoneOf('The Slag Pits') < zoneOf("The Founders' Anvil") && zoneOf('The Windlass') < zoneOf("The Falconer's Roost") && zoneOf("The Gardener's Rest") < zoneOf('The Dais'), NEW.filter(n => zoneOf(n) < 0).join(','));
-  ok('every act has a painted and a shadow-play palette', ACTS.length === 7 && SHADOW_ACTS.length === 7 && ACTS.every(A => A.sh && A.clouds && A.fog));
+  ok('every act has a painted and a shadow-play palette', ACTS.length === 8 && SHADOW_ACTS.length === 8 && ACTS.every(A => A.sh && A.clouds && A.fog));
   const gz = zoneOf('The Overgrown Arch'); newGame(gz); run(3); const GA = curAct();
   ok('the gardens: a new act with a title card, fireflies and a pale green sun', ZONES[gz].act === 4 && /GARDENS/.test(ZONES[gz].title) && ZONES[gz].weather === 'fireflies' && GA.garden === true && GA.suns.length >= 1, 'sky ' + skyPos.toFixed(2));
-  ok('the spire is still the blood moon act', ZONES[zoneOf('The Dais')].act === 5 && !!ACTS[5].moon && ACTS[5].sky[4] === '#5e1822');
-  ok('five bosses on the climb', ZONES.filter((z, i) => zoneBoss(i)).length === 5 && zoneBoss(zoneOf("The Gardener's Rest")));
+  ok('the spire is still the blood moon act', ZONES[zoneOf('The Dais')].act === 6 && !!ACTS[6].moon && ACTS[6].sky[4] === '#5e1822');
+  ok('six bosses on the climb', ZONES.filter((z, i) => zoneBoss(i)).length === 6 && zoneBoss(zoneOf("The Gardener's Rest")));
 
   window.aiInput = () => ({});
   solo(); let t = foe(30, 'twinblade'); kill(t, 1); calm(); const first = !t.dead && t.armed && !t.offhand; t.invuln = 0; kill(t, 1); calm();
@@ -1441,4 +1446,177 @@ window.__results17 = null;
 
   window.aiInput = origAI; buildsOn = true; newGame(0); state = 'title'; localStorage.removeItem('riposte.wardrobe');
   window.__results17 = R.join('\n');
+})();
+
+// ---------- 18. synergy (schools and fusions), the Observatory, the Bulwark and the Astronomer ----------
+window.__results18 = null;
+(async () => {
+  for (let i = 0; i < 9000 && !window.__results17; i++) await new Promise(r => setTimeout(r, 100));
+  buildsOn = true;
+  const R = []; const ok = (n, c, info = '') => R.push((c ? 'PASS ' : 'FAIL ') + n + (info ? '  [' + info + ']' : ''));
+  const run = n => { for (let i = 0; i < n; i++) step(); };
+  const clearP = () => { for (const k in pressed) pressed[k] = false; };
+  const press = k => { pressed[k] = true; step(); clearP(); };
+  const origAI = aiInput; window.aiInput = () => ({});
+  const calm = () => { slowmo = 0; fin = null; freeze = 0; };
+  const give = o => { relics = Object.assign({}, o); relicOrder = Object.keys(o); };
+  const bag = ids => { const o = {}; for (const id of ids) o[id] = 1; return o; };
+  const solo = (o = {}) => { newGame(0); queue = []; enemies = []; lastPickZone = 99; run(5); clearP(); for (const k in keys) keys[k] = false; give(o); player.x += 80; player.cool = 0; player.invuln = 0; };
+  const foe = (dx, type = 'squire', stance = 1) => { const e = makeFighter(player.x + dx, GROUND, 'enemy', type); e.onGround = true; e.facing = dx > 0 ? -1 : 1; e.stance = e.prevStance = stance; enemies.push(e); return e; };
+  const until = (f, max = 400) => { let n = 0; while (!f() && n < max) { step(); calm(); n++; } return n; };
+  const zoneOf = nm => ZONES.findIndex(z => z.name === nm);
+  const POINT5 = ['whetstone', 'wrist', 'edge', 'whirl', 'glass'], ANSWER5 = ['steady', 'eye', 'fang', 'flow', 'mirror'], FLIGHT5 = ['balance', 'hands', 'spare', 'lodestone', 'hydra'];
+  const FALCON5 = ['boots', 'spring', 'feather', 'shadow', 'wing'], BRAWL5 = ['pommel', 'arm', 'knuckles', 'salts', 'flask'], REAPER5 = ['rush', 'momentum', 'dread', 'shards', 'mark'], OATH5 = ['bell', 'storm', 'ghost', 'cloak', 'thunder'];
+
+  // ----- the tables -----
+  ok('every relic belongs to exactly one school', RELICS.every(r => SCHOOLS.filter(s => s.ids.includes(r.id)).length === 1) && SCHOOLS.every(s => s.ids.every(id => RELIC[id])));
+  ok('seven schools, each big enough to master, each with two perks', SCHOOLS.length === 7 && SCHOOLS.every(s => s.ids.length >= 6 && s.perks.length === 2 && s.perks.every(p => p[0] && p[1].length > 20)));
+  ok('twelve fusions between real relics, no pair twice', FUSIONS.length === 12 && FUSIONS.every(f => RELIC[f.a] && RELIC[f.b] && f.a !== f.b) && new Set(FUSIONS.map(f => [f.a, f.b].sort().join('+'))).size === 12);
+  ok('no fusion needs a pact', FUSIONS.every(f => RELIC[f.a].tier < 3 && RELIC[f.b].tier < 3));
+  solo(bag(['whetstone', 'wrist'])); ok('two relics of a school: still asleep', school('point') === 0);
+  give({ whetstone: 5, wrist: 3 }); ok('...and stacking the same relic does not wake it', school('point') === 0);
+  give(bag(['whetstone', 'wrist', 'edge'])); ok('three different relics awaken a school', school('point') === 1);
+  give(bag(POINT5)); ok('five master it', school('point') === 2);
+  practice = true; ok('schools and fusions sleep in the practice arena', school('point') === 0 && !fuse('fleche')); practice = false;
+  solo(bag(['whetstone', 'wrist'])); takeRelic('edge'); ok('taking the third relic announces the perk', herald.length === 1 && herald[0].name === 'REMISE' && /AWAKENED/.test(herald[0].title));
+  run(320); ok('...and the announcement passes', herald.length === 0);
+  solo(bag(['lodestone'])); takeRelic('ricochet'); ok('taking the second half of a pair ignites the fusion', fuse('boomerang') && herald.some(h => h.name === 'BOOMERANG'));
+  takeRelic('ricochet'); ok('...once only', herald.filter(h => h.name === 'BOOMERANG').length === 1);
+  newGame(0); ok('a new run forgets the announcements', herald.length === 0);
+  // the table leans toward the build
+  const freq = (o, id) => { solo(o); zi = 4; let n = 0; for (let i = 0; i < 1500; i++) if (rollOffer().includes(id)) n++; return n; };
+  const f0 = freq({}, 'ricochet'), f1 = freq(bag(['lodestone']), 'ricochet');
+  ok('the missing half of a fusion is offered far more often', f1 > f0 * 1.8, f0 + ' -> ' + f1);
+  const g0 = freq({}, 'wrist'), g1 = freq(bag(['whirl', 'echo']), 'wrist');
+  ok('relics of a school you have begun turn up more often', g1 > g0 * 1.15, g0 + ' -> ' + g1);
+  solo(bag(['lodestone'])); zi = 4; let dup = false; for (let i = 0; i < 300; i++) { const o = rollOffer(); if (new Set(o).size !== 3) dup = true; } ok('...and an offer still never repeats a relic', !dup);
+
+  // ----- the Point -----
+  const bind = o => { solo(o); const e = foe(24, 'squire', 1); player.stance = player.prevStance = 1; player.facing = 1; e.react = 9999; press('attack'); return e; };
+  let e = bind(bag(['whetstone', 'wrist', 'edge'])); until(() => player.remise || e.dead, 40);
+  ok('remise: a thrust that meets steel readies another at once', !e.dead && player.remise && player.riposteT > 0 && player.cool === 0);
+  e = bind(bag(['whetstone', 'wrist'])); until(() => player.cool > 6 && player.lunge <= 0, 40);
+  ok('...not without the school', !player.remise && player.riposteT === 0);
+  e = bind(bag(POINT5)); until(() => player.remise, 40); run(3); press('attack'); until(() => !e.armed || e.dead, 40);
+  ok('breaking point: the renewed thrust tears their blade away', !e.armed && !e.dead);
+  // ----- the Answer -----
+  const parries = o => { solo(o); const d = foe(30, 'duelist', 1); let n = 0; for (let i = 0; i < 300; i++) { d.parried = true; d.stun = 0; d.cool = 0; d.parry = 0; if (origAI(d).parryP) n++; } return n; };
+  const p0 = parries({}), p1 = parries(bag(['steady', 'eye', 'fang']));
+  ok('counter-time: a parried foe can no longer parry your riposte', p0 > 60 && p1 === 0, p0 + ' -> ' + p1);
+  const onGuard = o => { solo(o); const q = foe(24, 'squire', 1); player.stance = player.prevStance = 1; player.facing = 1; q.lunge = 12; q.atkId++; step(); return q; };
+  onGuard(bag(ANSWER5)); ok('steel answers steel: a thrust on your guard opens a riposte', player.riposteT > 0 && player.cool === 0, 'riposteT=' + player.riposteT);
+  onGuard(bag(['steady', 'eye', 'fang'])); ok('...only once mastered', player.riposteT === 0);
+  // ----- the Flight -----
+  const toss = o => { solo(o); player.offhand = false; const q = foe(80, 'squire', 1); player.stance = player.prevStance = 1; player.facing = 1; press('throw'); return q; };
+  e = toss(bag(['balance', 'hands', 'lodestone'])); const ty = projs[0] && projs[0].y;
+  ok('true flight: the blade leaves the hand on the line they are not guarding', ty !== undefined && ty !== stanceY(e, 1) && [0, 2].some(s => ty === stanceY(e, s)), 'y=' + ty);
+  until(() => e.dead, 60); ok('...and finds its mark', e.dead);
+  e = toss(bag(['balance', 'hands'])); run(50); ok('...without the school it is thrown where you hold it, and blocked', !e.dead);
+  solo(bag(FLIGHT5)); player.offhand = false; const a1 = foe(60, 'squire', 1), a2 = foe(120, 'squire', 1); player.facing = 1; press('throw'); const main = projs.find(p => !p.echo);
+  until(() => a1.dead, 40); ok('pierce: a thrown blade that kills flies on', a1.dead && main.pierced && !main.done);
+  until(() => a2.dead, 60); ok('...into whoever stands behind', a2.dead);
+  // ----- the Falcon -----
+  const rollOut = o => { solo(o); player.onGround = true; keys.right = true; press('roll'); until(() => player.roll <= 0, 40); keys.right = false; return player.riposteT; };
+  ok('passata: out of a roll, your next thrust is a riposte', rollOut(bag(['boots', 'spring', 'feather'])) > 0 && rollOut(bag(['boots', 'spring'])) === 0);
+  solo(bag(['boots', 'spring', 'feather'])); press('roll'); until(() => player.hop <= 0, 40); ok('...and out of a back-step', player.riposteT > 0);
+  solo(bag(FALCON5)); e = foe(30); player.rollCd = 20; player.airDashed = true; strike(e, 1, 'thrust'); calm();
+  ok('updraft: a kill readies your roll and air dash', e.dead && player.rollCd === 0 && !player.airDashed);
+  // ----- the Brawl -----
+  const shook = o => { solo(o); const q = foe(30); shock(player.x, player.y, 60, 40, null); return q.stun; };
+  ok('concussion: your stuns last 40% longer', shook(bag(['pommel', 'arm', 'knuckles'])) === 56 && shook(bag(['pommel', 'arm'])) === 40);
+  const crush = (o, stun) => { solo(o); const q = foe(30); q.T = Object.assign({}, q.T, { hp: 3, elite: true }); q.hp = 3; q.stun = stun; strike(q, 1, 'thrust'); calm(); return q.hp; };
+  ok('crushing: a stunned elite takes an extra wound', crush(bag(BRAWL5), 20) === 1 && crush(bag(BRAWL5), 0) === 2 && crush(bag(['pommel', 'arm', 'knuckles']), 20) === 2);
+  // ----- the Reaper -----
+  const wound = o => { solo(o); const q = foe(30); q.T = Object.assign({}, q.T, { hp: 2, elite: true }); q.hp = 2; strike(q, 1, 'thrust'); calm(); return q; };
+  e = wound(bag(['rush', 'momentum', 'dread'])); ok('first blood: wounding an elite counts as a kill for your relics', !e.dead && e.hp === 1 && rushT > 0 && momK === 1);
+  e = wound(bag(['rush', 'momentum'])); ok('...not without the school', !e.dead && rushT === 0 && momK === 0);
+  solo(bag(REAPER5)); e = foe(30); strike(e, 1, 'thrust'); calm(); ok('grim harvest: every kill counts twice', e.dead && momK === 2 && projs.filter(p => p.shard).length === 4);
+  // ----- the Oath -----
+  solo(bag(['bell', 'storm'])); ok('no ward before the oath wakes', wardLeft === 0); takeRelic('ghost'); ok('blessing: the oath wards you the moment it wakes', wardLeft === 1);
+  herald = []; e = foe(30); kill(player, -1); calm(); ok('...it turns a killing blow aside', !player.dead && wardLeft === 0);
+  startZone(0); queue = []; ok('...and returns on every landing', wardLeft === 1);
+  give(bag(['bell', 'storm', 'ghost', 'ward'])); startZone(0); queue = []; ok('...on top of a Ward of Asher', wardLeft === 2);
+  solo(bag(OATH5)); startZone(0); queue = []; enemies = []; e = foe(30); kill(player, -1); calm(); ok('retribution: the ward calls lightning', !player.dead && bolts.length === 1); until(() => e.dead, 40); ok('...on whoever struck it', e.dead);
+
+  // ----- fusions -----
+  const peak = o => { solo(o); player.onGround = true; keys.right = true; run(25); press('attack'); let m = 0; for (let i = 0; i < 14; i++) { step(); m = Math.max(m, player.vx); } keys.right = false; return m; };
+  const pk1 = peak(bag(['boots', 'whetstone'])), pk0 = peak(bag(['boots']));
+  ok('flèche: a thrust on the run is a deep lunge', pk1 > pk0 + 1, pk0.toFixed(2) + ' -> ' + pk1.toFixed(2));
+  solo(bag(['rush', 'momentum'])); let b1 = foe(30), b2 = foe(140); strike(b1, 1, 'thrust'); calm(); const r0 = rushT; run(200); calm();
+  ok('blood tide: the rush holds while a foe still stands', r0 > 0 && rushT === r0); strike(b2, 1, 'thrust'); calm(); enemies = []; run(200); ok('...and fades once the landing is clear', rushT === 0);
+  solo(bag(['rush'])); b1 = foe(30); b2 = foe(140); strike(b1, 1, 'thrust'); calm(); run(200); ok('...without the fusion it fades as before', rushT === 0);
+  const back = o => { solo(o); player.armed = false; const q = foe(60); q.facing = -1; swords.push({ x: player.x + 130, y: GROUND - 10, vx: 0, vy: 0, onGround: false, age: 9, home: true }); until(() => q.dead || player.armed, 80); return q; };
+  ok('boomerang: the returning blade cuts down what stands in its way', back(bag(['lodestone', 'ricochet'])).dead && !back(bag(['lodestone'])).dead);
+  const twin = o => { const q = bind(o); return q; };
+  solo(bag(['spare', 'dagger'])); e = foe(24, 'squire', 1); player.offhand = true; player.stance = player.prevStance = 1; player.facing = 1; press('attack'); until(() => e.dead || (player.cool > 6 && player.lunge <= 0), 40);
+  ok('twin fangs: with two blades a thrust slips past a matched guard', e.dead);
+  solo(bag(['spare'])); e = foe(24, 'squire', 1); player.offhand = true; player.stance = player.prevStance = 1; player.facing = 1; press('attack'); until(() => e.dead || (player.cool > 6 && player.lunge <= 0), 40);
+  ok('...without the dagger the guard holds', !e.dead);
+  solo(bag(['ghost', 'spare'])); player.offhand = false; run(250); ok('arsenal: a ghost blade fills the empty off hand', player.offhand === true);
+  solo(bag(['ghost'])); player.offhand = false; run(250); ok('...only with the fusion', player.offhand === false);
+  const pot = o => { newGame(0); queue = []; enemies = []; lastPickZone = 99; clearP(); run(3); give(o); const p = props[0]; player.x = p.x - 6; player.onGround = true; player.facing = 1; const q = foe(50); press('grab'); until(() => q.dead || !props.includes(p), 90); run(12); calm(); return q; };
+  ok('shrapnel: a thrown pot bursts into shards that kill', pot(bag(['shards', 'flask'])).dead && !pot(bag(['flask'])).dead);
+  solo(bag(['meteor', 'ram'])); e = foe(14); plungeLand(player); ok('crater: a plunge floors them and tears the blade away', e.down > 0 && !e.armed && e.stun === 0);
+  solo(bag(['meteor'])); e = foe(14); plungeLand(player); ok('...without the fusion it only staggers', e.down === 0 && e.armed && e.stun > 0);
+  solo(bag(['cloak', 'shadow'])); player.onGround = true; player.invuln = 30; press('attack'); ok('umbra: while untouchable, a thrust is a riposte', player.lunge > 0 && player.ripK === true);
+  solo(bag(['cloak'])); player.onGround = true; player.invuln = 30; press('attack'); ok('...only with the fusion', player.lunge === 0 && player.prep > 0);
+  solo(bag(['thunder', 'storm'])); b1 = foe(20); b2 = foe(100); strike(b1, 1, 'riposte'); calm(); ok('tempest: a riposte kill calls lightning', bolts.length === 1); until(() => b2.dead, 40); ok('...down on the next foe', b2.dead);
+  solo(bag(['thunder', 'storm'])); b1 = foe(20); b2 = foe(100); strike(b1, 1, 'thrust'); calm(); ok('...a plain thrust does not', bolts.length === 0);
+  solo(bag(['edge', 'echo'])); e = foe(44, 'squire', 1); player.stance = player.prevStance = 1; player.facing = 1; press('slash'); until(() => projs.some(p => p.tall), 30);
+  ok('razor wind: the cut looses a crescent', projs.some(p => p.tall)); until(() => e.dead, 30); ok('...that no guard can stop', e.dead);
+  solo(bag(['edge'])); e = foe(44, 'squire', 1); press('slash'); run(30); ok('...only with the fusion', !e.dead && !projs.some(p => p.tall));
+  const knell = o => { solo(o); const q1 = foe(20), q2 = foe(60); player.facing = 1; player.parry = player.parryMax = 16; tryParry(player, q1); calm(); return [q1.dead, q2.dead]; };
+  ok('knell: a perfect parry cuts down everyone the bell reaches', knell(bag(['perfect', 'bell'])).join() === 'true,true' && knell(bag(['perfect'])).join() === 'true,false');
+  solo(bag(['echo', 'hydra'])); player.onGround = true; press('attack'); until(() => player.lunge > 0, 20);
+  ok('phantom volley: ghost blades at every height', projs.filter(p => p.echo).length === 3 && new Set(projs.map(p => p.y)).size === 3);
+
+  // ----- the Bulwark -----
+  const wall = (dx = 26, st = 0) => { solo(); const q = foe(dx, 'bulwark', st); player.stance = player.prevStance = 2; player.facing = 1; player.onGround = true; return q; };
+  e = wall(); press('attack'); until(() => e.dead || (player.cool > 6 && player.lunge <= 0), 40);
+  ok('a thrust at any height rings off the shield', !e.dead && e.shieldT > 0 && player.vx <= 0);
+  e = wall(40); e.armed = false; e.unarmedT = -9999; keys.right = true; let rang = 0;      // (his own blade put aside, so walking in is not what kills you) for (let i = 0; i < 60; i++) { step(); if (e.shieldT > 0 || freeze > 0) rang++; calm(); } keys.right = false;
+  ok('a resting point just rests against the shield: no clang, no stagger', !e.dead && rang === 0 && player.cool === 0 && e.x - player.x > 14, 'gap ' + (e.x - player.x).toFixed(1));
+  e = wall(); e.facing = 1; e.turnT = 0; ok('the shield does not cover his back', !shieldUp(e, player.x)); press('attack'); until(() => e.dead, 12); ok('...a thrust from behind kills', e.dead);
+  e = wall(20, 2); press('slash'); until(() => e.dead, 30); ok('a cut goes through the shield', e.dead);      // (from just outside his point, as against anyone)
+  e = wall(); press('heavy'); until(() => e.shieldOff || e.dead, 70); ok('a heavy lunge breaks the shield for good', e.shieldOff && !e.dead && e.stun > 0);
+  e.stun = 0; e.vx = 0; e.x = player.x + 26; e.facing = -1; e.stance = e.prevStance = 2; player.vx = 0; ok('...with it gone he has only his blade to guard with', !shieldUp(e, player.x)); player.cool = 0; player.stance = player.prevStance = 1; e.stun = 20; press('attack'); until(() => e.dead, 40); ok('...and then a thrust finds him', e.dead);
+  e = wall(90); press('throw'); run(40); ok('a thrown blade is turned too', !e.dead && !player.armed);
+  e = wall(); e.prep = 10; ok('the shield is out of the way while he draws back to strike', !shieldUp(e, player.x)); e.prep = 0; e.stun = 20; ok('...and while he reels', !shieldUp(e, player.x)); e.stun = 0; ok('...and up again when he stands ready', shieldUp(e, player.x));
+  e = wall(26, 2); player.y = e.y - 12; player.onGround = false; player.x = e.x - 2; player.plunge = true; player.vy = 5; until(() => e.dead || player.onGround, 30); ok('a plunge goes over the rim', e.dead);
+  solo(bag(['spare', 'dagger'])); e = foe(24, 'bulwark', 1); player.offhand = true; player.stance = player.prevStance = 1; player.facing = 1; press('attack'); until(() => e.dead || (player.cool > 6 && player.lunge <= 0), 40); ok('twin fangs do not slip past a shield', !e.dead);
+
+  // ----- the Astronomer -----
+  const lens = zoneOf('The Great Lens'), astro = hp => { newGame(lens); until(() => enemies.length, 200); const q = enemies[0]; q.entering = false; q.x = player.x + 120; if (hp) q.hp = hp; q.starT = 999; step(); return q; };
+  e = astro(); ok('the Astronomer calls one star down on where you stand', e.type === 'astronomer' && starfalls.length === 1 && Math.abs(starfalls[0].x - player.x) < 20, starfalls.length + '');
+  const sx = starfalls[0].x; player.x = sx; player.invuln = 0; e.starT = -999; until(() => player.dead || !starfalls.length, 90); ok('...stand in the ring and it kills', player.dead);
+  e = astro(); const sx2 = starfalls[0].x; player.x = sx2 + 20; e.starT = -999; until(() => !starfalls.length, 90); ok('...step out of it and it only scars the floor', !player.dead && boltFx.some(b => b.star));
+  e = astro(1); ok('at his last wound he calls three', starfalls.length === 3 && new Set(starfalls.map(s => s.x)).size === 3);
+  kill(player, -1); until(() => !player.dead, 200); ok('the stars are cleared when you rise again', starfalls.length === 0);
+  e = astro(); e.stun = 30; e.starT = 999; starfalls = []; step(); ok('he cannot call while he reels', starfalls.length === 0);
+
+  // ----- the Observatory -----
+  const obs = ZONES.map((z, i) => i).filter(i => ZONES[i].act === 5);
+  ok('the climb is 38 landings, seven of them the Observatory', ZONES.length === 38 && obs.length === 7 && ZONES[obs[0]].title === 'ACT VI — THE OBSERVATORY' && obs.every((z, k) => z === obs[0] + k));
+  ok('...it stands between the gardens and the Spire', ZONES[obs[0] - 1].name === "The Gardener's Rest" && ZONES[obs[6] + 1].name === 'The Dais' && ZONES[obs[6] + 1].title === 'ACT VII — THE SPIRE');
+  ok('...and ends with the Astronomer', ZONES[obs[6]].enemies.join() === 'astronomer' && zoneBoss(obs[6]));
+  ok('...a violet night with a pale moon and falling stars', ACTS[5].astral && ACTS[5].moon.pale && obs.every(z => ZONES[z].weather === 'stars') && !ACTS[6].moon.pale && ACTS.length === 8 && SHADOW_ACTS.length === 8);
+  ok('the bats and cold torches moved up with the Spire', (() => { newGame(zoneOf('Shadow Stair')); return ZONES[zi].act === 6; })());
+  ok('every hint still fits the screen', ZONES.every(z => z.hint.length <= 112), ZONES.filter(z => z.hint.length > 112).map(z => z.name).join());
+  let bad = ''; for (const z of obs) for (const p of platforms) if (p.x >= z * ZW && p.x < (z + 1) * ZW) for (const x of [p.x - 4, p.x + p.w + 4]) if (groundYAt(x, p.y + 1) === null) bad += ZONES[z].name + '@' + (x - z * ZW) + ' ';
+  ok('no ledge in the Observatory ends over a pit', !bad, bad);
+  let noFloor = ''; for (const z of obs) for (const x of [z * ZW + 26, (z + 1) * ZW - 26]) if (groundYAt(x, 100) !== GROUND) noFloor += ZONES[z].name + ' '; ok('...and both ends of every landing are level floor for foes to walk in on', !noFloor, noFloor);
+  newGame(ZONES.length - 2); until(() => enemies.length, 200); ok('late bosses gain at most two wounds from the climb', enemies[0].T.boss && enemies[0].hp === TYPES[enemies[0].type].hp + 2, 'hp=' + enemies[0].hp);
+  ok('progress pips still fit', 18 + ZONES.length * pipStep() < W * S / 2);
+  // it all plays and draws, in both looks
+  window.aiInput = origAI; let err = '', worst = 0; const sh0 = shade;
+  try {
+    for (const look of [true, false]) { shade = look; skyKey = ''; for (const z of obs) { newGame(z); for (let i = 0; i < 240; i++) { step(); if (player.dead) player.invuln = 5; if (i % 8 === 0) { const t0 = performance.now(); render(); if (i > 40) worst = Math.max(worst, performance.now() - t0); } } } }
+    shade = sh0; skyKey = ''; newGame(3); give(bag(RELICS.map(r => r.id))); offer = ['ricochet', 'dagger', 'glass']; for (pickSel = 0; pickSel < 3; pickSel++) render(); offer = null; herald.push({ title: 'T', name: 'N', sub: 'S', col: '#fff', t: 100, T: 300 }); render(); keys.build = true; render(); give(bag(['boots'])); render(); give({}); render(); keys.build = false;
+  } catch (x) { err = x.message + ' ' + (x.stack || '').split('\n')[1]; }
+  shade = sh0; skyKey = '';
+  ok('the Observatory, the cards and the build sheet draw in both looks without errors', !err, err);
+  ok('...and still draw fast', worst < 16, worst.toFixed(1) + ' ms');
+
+  window.aiInput = origAI; buildsOn = true; newGame(0); state = 'title'; localStorage.removeItem('riposte.wardrobe');
+  window.__results18 = R.join('\n');
 })();

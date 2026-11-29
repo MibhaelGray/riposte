@@ -1,6 +1,6 @@
 # RIPOSTE — a duel to the bell
 
-A one-hit-kill sword-duel platformer that runs in the browser. Climb 31 landings of a ruined bell tower, from the outer gate through the Foundry, above the storm and across the hanging gardens to the bell. One touch of a blade kills, you included. After every landing you take one relic out of three, so each run builds differently, and the enemies get sharper the higher you go.
+A one-hit-kill sword-duel platformer that runs in the browser. Climb 38 landings of a ruined bell tower, from the outer gate through the Foundry, above the storm, across the hanging gardens and up through the Observatory to the bell. One touch of a blade kills, you included. After every landing you take one relic out of three, relics of the same school awaken set bonuses and certain pairs fuse into new powers, so each run builds differently, and the enemies get sharper the higher you go.
 
 ## Play
 
