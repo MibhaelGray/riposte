@@ -1,6 +1,6 @@
 # RIPOSTE — a duel to the bell
 
-A one-hit-kill sword-duel platformer that runs in the browser. Climb 24 landings of a ruined bell tower, from the outer gate through the Foundry and above the storm to the bell. One touch of a blade kills, you included. After every landing you take one relic out of three, so each run builds differently, and the enemies get sharper the higher you go.
+A one-hit-kill sword-duel platformer that runs in the browser. Climb 31 landings of a ruined bell tower, from the outer gate through the Foundry, above the storm and across the hanging gardens to the bell. One touch of a blade kills, you included. After every landing you take one relic out of three, so each run builds differently, and the enemies get sharper the higher you go.
 
 ## Play
 
@@ -35,11 +35,14 @@ Then open <http://localhost:8123>.
 | R | Restart the run |
 | T | Practice arena |
 | M | Mute |
+| Y | Switch look: Shadow Play (default) or the original Painted look |
 
 ## Files
 
 - `index.html`, `game.js`: the whole game
+- `shadow.js`: the Shadow Play look (sky, ruins, light and silhouette figures)
+- `mockups/`: the six art-style mockups the look was chosen from
 - `serve.py`: a tiny local server that stops the browser caching old versions
-- `tests/checks.js`: about 390 automated checks, run inside the game page
+- `tests/checks.js`: about 500 automated checks, run inside the game page
 - `3d.html`, `view3d.js`: an experimental 3D view of the same game (shelved; needs internet for three.js)
 - `game.v1.js`, `game.v2.js`: early versions, kept for history

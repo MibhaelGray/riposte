@@ -14,7 +14,8 @@
 <canvas id="game"></canvas>
 <script>
   // load the newest game.js every time, never a cached copy
-  document.body.appendChild(Object.assign(document.createElement('script'), { src: 'game.js?v=' + Date.now() }));
+  const v = Date.now();
+  for (const src of ['game.js', 'shadow.js']) document.body.appendChild(Object.assign(document.createElement('script'), { src: src + '?v=' + v, async: false }));
 </script>
 </body>
 </html>
